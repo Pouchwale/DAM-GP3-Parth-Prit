@@ -34,6 +34,17 @@ GPU test timing: not run yet (no GPU on the dev laptop).
 
 Checks run: `ruff check .`, `ruff format --check .`, `pytest -q` pass in `api/` and `worker/` (1 test each).
 
+### Second dev PC check (2026-12-11, Pritpatel11)
+
+| Tool | Found | Decision |
+| --- | --- | --- |
+| Python | 3.12.10 (via `py -3.12`; default `py` is 3.14) | Venvs created with `py -3.12 -m venv .venv` |
+| Node / npm | 24.20.0 / 11.19.0 | OK for dev |
+| PostgreSQL | 18, service `postgresql-x64-18` running; `psql` not on PATH | Same as first dev PC |
+| Ollama / nvidia-smi | not installed | GPU test stays on the RTX 5070 PC |
+
+Checks run: `ruff check .`, `ruff format --check .`, `pytest -q` pass in `api/` and `worker/`; `ruff check scripts` and `ruff format --check scripts` pass after adding a root `ruff.toml` (line length 100, same rules as api/worker).
+
 ## Open items
 
 - Phase 0: create the `dam` database and `dam_app` user on PG 18, write `.env`, then run `api\.venv\Scripts\python scripts\check_db.py`.
