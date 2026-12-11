@@ -1,10 +1,9 @@
 /**
  * In-app camera for builds without the ML Kit document scanner (Expo Go, phones without Google Play
- * services, iPhone in development). Live preview with a page guide and flash; the worker on the
- * server finds the page edges and flattens the photo (SPEC "Image prep"), so a straight, full-page
- * photo is all this needs to take.
+ * services, iPhone in development). Live preview with a page guide and a torch; after each photo the
+ * Scan screen finds the page and lets the person fix its corners (lib/pageDetect).
  */
-import { CameraView, useCameraPermissions, type FlashMode } from 'expo-camera';
+import { CameraView, useCameraPermissions } from 'expo-camera';
 import { forwardRef, useImperativeHandle, useRef, useState } from 'react';
 import { Linking, Pressable, Text, View } from 'react-native';
 import { caps, colors, radius, text } from '../theme';
@@ -16,8 +15,6 @@ export interface ViewfinderHandle {
   capture: () => Promise<string | null>;
 }
 
-const FLASH_ORDER: FlashMode[] = ['auto', 'on', 'off'];
-const FLASH_LABEL: Record<string, string> = { auto: 'Flash auto', on: 'Flash on', off: 'Flash off' };
 
 /** A4 portrait, a little narrower than the preview so the page edges stay in view. */
 const GUIDE_ASPECT = 297 / 210;
@@ -26,7 +23,8 @@ export const Viewfinder = forwardRef<ViewfinderHandle, { hint?: string }>(functi
   const [permission, requestPermission] = useCameraPermissions();
   const camera = useRef<CameraView>(null);
   const [ready, setReady] = useState(false);
-  const [flash, setFlash] = useState<FlashMode>('auto');
+  // Torch, not photo flash: the light stays on so the page can be framed in a dark office.
+  const [torch, setTorch] = useState(false);
   const [size, setSize] = useState({ w: 0, h: 0 });
 
   useImperativeHandle(ref, () => ({
@@ -70,7 +68,8 @@ export const Viewfinder = forwardRef<ViewfinderHandle, { hint?: string }>(functi
         ref={camera}
         style={{ position: 'absolute', top: 0, left: 0, right: 0, bottom: 0 }}
         facing="back"
-        flash={flash}
+        flash="off"
+        enableTorch={torch}
         animateShutter
         onCameraReady={() => setReady(true)}
       />
@@ -91,13 +90,14 @@ export const Viewfinder = forwardRef<ViewfinderHandle, { hint?: string }>(functi
       </View>
 
       <Pressable
-        onPress={() => setFlash((f) => FLASH_ORDER[(FLASH_ORDER.indexOf(f) + 1) % FLASH_ORDER.length]!)}
-        accessibilityRole="button"
-        accessibilityLabel={`${FLASH_LABEL[flash]}. Tap to change`}
-        style={{ position: 'absolute', top: 52, right: 14, flexDirection: 'row', alignItems: 'center', gap: 6, minHeight: 40, paddingHorizontal: 12, borderRadius: radius.pill, borderWidth: 2, borderColor: colors.ink, backgroundColor: flash === 'off' ? colors.white : colors.yellow }}
+        onPress={() => setTorch((t) => !t)}
+        accessibilityRole="switch"
+        accessibilityState={{ checked: torch }}
+        accessibilityLabel="Light"
+        style={{ position: 'absolute', top: 52, right: 14, flexDirection: 'row', alignItems: 'center', gap: 6, minHeight: 40, paddingHorizontal: 12, borderRadius: radius.pill, borderWidth: 2, borderColor: colors.ink, backgroundColor: torch ? colors.yellow : colors.white }}
       >
         <Icon name="flash" size={16} />
-        <Text style={caps(11)}>{FLASH_LABEL[flash]}</Text>
+        <Text style={caps(11)}>{torch ? 'Light on' : 'Light off'}</Text>
       </Pressable>
 
       {hint ? (
