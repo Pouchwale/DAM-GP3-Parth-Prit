@@ -53,7 +53,8 @@ export function ShadowBox({
       borderColor: colors.ink,
       borderStyle: dashed ? 'dashed' : 'solid',
     },
-    pressed && pad ? { transform: [{ translateX: pad / 2 }, { translateY: pad / 2 }] } : null,
+    // Always set, never removed: dropping `transform` between renders crashes the new renderer.
+    { transform: [{ translateX: pressed && pad ? pad / 2 : 0 }, { translateY: pressed && pad ? pad / 2 : 0 }] },
     disabled ? { opacity: 0.55 } : null,
     style,
   ];

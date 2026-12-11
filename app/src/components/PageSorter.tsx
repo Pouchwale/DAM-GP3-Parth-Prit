@@ -75,7 +75,7 @@ export function PageSorter({ pages, onChange, onDragging }: Props) {
               borderWidth: 2,
               borderColor: colors.ink,
               backgroundColor: dragging ? colors.yellow : colors.white,
-              transform: dragging ? [{ scale: 1.03 }] : undefined,
+              transform: [{ scale: dragging ? 1.03 : 1 }],
             }}
           >
             <View
