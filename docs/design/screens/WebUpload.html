@@ -1,0 +1,133 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Invoice DAM — Upload</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Mada:wght@700;900&family=Mulish:wght@500;600;700;800&display=swap">
+<style>
+body{margin:0}
+a{color:#111111}a:hover{color:#D52A6C}
+.nav a{text-decoration:none}
+.btn:hover{background:#D52A6C}
+.btn:active{transform:translate(2px,2px);box-shadow:2px 2px 0 0 #111111}
+.t{border-collapse:separate;border-spacing:0;overflow:clip}
+.t tbody tr:last-child td{border-bottom:0}
+input:focus,select:focus{outline:3px solid #FE4587;outline-offset:2px}
+</style>
+</helmet>
+<div style="font-family: 'Mulish', system-ui, sans-serif; color: #111111; background: #FFFFFF; min-height: 100%; display: flex; flex-direction: column">
+
+  <header style="background: #F3E33F; border-bottom: 3px solid #111111; padding: 0 48px; display: flex; flex-wrap: wrap; align-items: center; gap: 32px; min-height: 76px">
+    <a href="Main.dc.html" style="display: flex; align-items: center"><img src="/_blob/08cb749e5cf9e3d3bad872c61d8614ef" alt="PouchWale" style="height: 36px; width: auto"></a>
+    <span style="font-weight: 800; font-size: 12px; letter-spacing: 0.04em; text-transform: uppercase; border: 2px solid #111111; border-radius: 999px; padding: 6px 12px; background: #FFFFFF">Invoice DAM</span>
+    <nav class="nav" style="display: flex; flex-wrap: wrap; gap: 24px; font-weight: 800; font-size: 14px; letter-spacing: 0.04em; text-transform: uppercase; margin-left: auto">
+      <a href="Main.dc.html">Home</a>
+      <a href="WebUpload.dc.html" style="border-bottom: 3px solid #111111; padding-bottom: 2px">Upload</a>
+      <a href="WebReview.dc.html">Review · 7</a>
+      <a href="Main.dc.html">Search</a>
+      <a href="WebAdminStorage.dc.html">Admin</a>
+    </nav>
+    <span style="font-weight: 700; font-size: 14px; background: #FFFFFF; border: 2px solid #111111; border-radius: 999px; padding: 8px 14px">Devyani · Accounts</span>
+  </header>
+
+  <section style="background: #149EDA; border-bottom: 3px solid #111111; padding: 40px 48px; display: flex; flex-wrap: wrap; align-items: flex-end; gap: 24px">
+    <div style="display: flex; flex-direction: column; gap: 12px; flex: 1 1 520px">
+      <p style="margin: 0; font-weight: 800; font-size: 14px; letter-spacing: 0.04em; text-transform: uppercase; color: #F3E33F">Step 1 of 2 · Add documents</p>
+      <h1 style="margin: 0; font-family: 'Mada', system-ui, sans-serif; font-weight: 900; font-size: 56px; line-height: 0.92; text-transform: uppercase; color: #FFFFFF">Upload invoices<br>and challans</h1>
+      <p style="margin: 0; font-weight: 700; font-size: 19px; color: #FFFFFF; max-width: 640px">Scanned PDF, JPG or PNG — one file or a whole batch. Reading starts in the background the moment a file lands.</p>
+    </div>
+  </section>
+
+  <section style="padding: 40px 48px; display: flex; flex-wrap: wrap; gap: 32px">
+    <form style="flex: 1 1 560px; min-width: 0; display: flex; flex-direction: column; gap: 24px">
+      <fieldset style="margin: 0; padding: 0; border: 0; display: flex; flex-direction: column; gap: 10px">
+        <legend style="font-weight: 800; font-size: 12px; letter-spacing: 0.04em; text-transform: uppercase; margin-bottom: 10px">Document type</legend>
+        <div style="display: flex; flex-wrap: wrap; gap: 12px">
+          <label style="cursor: pointer; display: flex; align-items: center; gap: 10px; font-weight: 800; font-size: 14px; letter-spacing: 0.04em; text-transform: uppercase; background: #FE4587; color: #FFFFFF; border: 2px solid #111111; border-radius: 999px; padding: 12px 20px; box-shadow: 4px 4px 0 0 #111111"><input type="radio" name="type" checked style="margin: 0; accent-color: #111111">Purchase invoice</label>
+          <label style="cursor: pointer; display: flex; align-items: center; gap: 10px; font-weight: 800; font-size: 14px; letter-spacing: 0.04em; text-transform: uppercase; background: #FFFFFF; color: #111111; border: 2px solid #111111; border-radius: 999px; padding: 12px 20px"><input type="radio" name="type" style="margin: 0; accent-color: #111111">Sales invoice</label>
+          <label style="cursor: pointer; display: flex; align-items: center; gap: 10px; font-weight: 800; font-size: 14px; letter-spacing: 0.04em; text-transform: uppercase; background: #FFFFFF; color: #111111; border: 2px solid #111111; border-radius: 999px; padding: 12px 20px"><input type="radio" name="type" style="margin: 0; accent-color: #111111">Delivery challan</label>
+        </div>
+      </fieldset>
+
+      <label for="files" style="cursor: pointer; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 12px; text-align: center; background: #F3E33F; border: 3px dashed #111111; border-radius: 20px; padding: 56px 32px; box-shadow: 8px 8px 0 0 #111111">
+        <svg aria-hidden="true" width="56" height="56" viewBox="0 0 24 24" fill="none" stroke="#111111" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 16V4"></path><path d="m6 10 6-6 6 6"></path><path d="M4 20h16"></path></svg>
+        <span style="font-family: 'Mada', system-ui, sans-serif; font-weight: 900; font-size: 32px; line-height: 0.92; text-transform: uppercase">Drop files here</span>
+        <span style="font-weight: 600; font-size: 16px; color: #111111">or click to choose · PDF, JPG, PNG · up to 50 MB each</span>
+        <input id="files" type="file" multiple style="position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0)">
+      </label>
+
+      <div style="display: flex; flex-wrap: wrap; gap: 16px; align-items: center">
+        <button class="btn" type="submit" style="font-family: 'Mulish', system-ui, sans-serif; font-weight: 800; font-size: 14px; letter-spacing: 0.04em; text-transform: uppercase; color: #FFFFFF; background: #FE4587; border: 2px solid #111111; border-radius: 999px; padding: 14px 28px; box-shadow: 6px 6px 0 0 #111111; cursor: pointer">Start reading</button>
+        <span style="font-weight: 600; font-size: 14px; color: #4A4A4A">On a phone, use the camera button in the app for a flattened, glare-free scan.</span>
+      </div>
+    </form>
+
+    <aside style="flex: 1 1 400px; min-width: 0; display: flex; flex-direction: column; gap: 16px">
+      <div style="display: flex; align-items: center; gap: 12px">
+        <h2 style="margin: 0; font-family: 'Mada', system-ui, sans-serif; font-weight: 900; font-size: 32px; line-height: 0.92; text-transform: uppercase">This batch</h2>
+        <span style="font-weight: 800; font-size: 12px; letter-spacing: 0.04em; text-transform: uppercase; background: #F3E33F; border: 2px solid #111111; border-radius: 999px; padding: 6px 12px">5 files</span>
+      </div>
+      <div style="border: 2px solid #111111; border-radius: 12px; overflow: hidden">
+        <table class="t" style="width: 100%; font-size: 14px; font-weight: 600">
+          <thead>
+            <tr>
+              <th scope="col" style="width: 48%; text-align: left; padding: 12px 16px; background: #F3E33F; border-bottom: 2px solid #111111; font-weight: 800; font-size: 12px; letter-spacing: 0.04em; text-transform: uppercase">File</th>
+              <th scope="col" style="width: 22%; text-align: left; padding: 12px 16px; background: #F3E33F; border-bottom: 2px solid #111111; font-weight: 800; font-size: 12px; letter-spacing: 0.04em; text-transform: uppercase">Type</th>
+              <th scope="col" style="width: 30%; text-align: left; padding: 12px 16px; background: #F3E33F; border-bottom: 2px solid #111111; font-weight: 800; font-size: 12px; letter-spacing: 0.04em; text-transform: uppercase">Status</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td style="padding: 12px 16px; border-bottom: 2px solid #111111">IMG_1949.jpg</td>
+              <td style="padding: 12px 16px; border-bottom: 2px solid #111111">Purchase inv.</td>
+              <td style="padding: 12px 16px; border-bottom: 2px solid #111111"><span style="display: inline-block; font-weight: 800; font-size: 12px; letter-spacing: 0.04em; text-transform: uppercase; background: #F3E33F; border: 2px solid #111111; border-radius: 999px; padding: 4px 12px">Needs review</span></td>
+            </tr>
+            <tr>
+              <td style="padding: 12px 16px; border-bottom: 2px solid #111111">IMG_1950.jpg</td>
+              <td style="padding: 12px 16px; border-bottom: 2px solid #111111">Challan</td>
+              <td style="padding: 12px 16px; border-bottom: 2px solid #111111"><span style="display: inline-block; font-weight: 800; font-size: 12px; letter-spacing: 0.04em; text-transform: uppercase; background: #FFFFFF; border: 2px solid #111111; border-radius: 999px; padding: 4px 12px">Complete</span></td>
+            </tr>
+            <tr>
+              <td style="padding: 12px 16px; border-bottom: 2px solid #111111">scan_0412_03.pdf</td>
+              <td style="padding: 12px 16px; border-bottom: 2px solid #111111">Purchase inv.</td>
+              <td style="padding: 12px 16px; border-bottom: 2px solid #111111"><span style="display: inline-block; font-weight: 800; font-size: 12px; letter-spacing: 0.04em; text-transform: uppercase; background: #FF561D; color: #FFFFFF; border: 2px solid #111111; border-radius: 999px; padding: 4px 12px">Reading 2 of 3</span></td>
+            </tr>
+            <tr>
+              <td style="padding: 12px 16px; border-bottom: 2px solid #111111">scan_0412_04.pdf</td>
+              <td style="padding: 12px 16px; border-bottom: 2px solid #111111">Purchase inv.</td>
+              <td style="padding: 12px 16px; border-bottom: 2px solid #111111"><span style="display: inline-block; font-weight: 800; font-size: 12px; letter-spacing: 0.04em; text-transform: uppercase; background: #FFFFFF; color: #4A4A4A; border: 2px solid #111111; border-radius: 999px; padding: 4px 12px">Queued</span></td>
+            </tr>
+            <tr>
+              <td style="padding: 12px 16px; border-bottom: 2px solid #111111">scan_0412_05.pdf</td>
+              <td style="padding: 12px 16px; border-bottom: 2px solid #111111">Sales inv.</td>
+              <td style="padding: 12px 16px; border-bottom: 2px solid #111111"><span style="display: inline-block; font-weight: 800; font-size: 12px; letter-spacing: 0.04em; text-transform: uppercase; background: #FFFFFF; color: #4A4A4A; border: 2px solid #111111; border-radius: 999px; padding: 4px 12px">Queued</span></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <div style="background: #FFFFFF; border: 2px solid #111111; border-radius: 12px; box-shadow: 6px 6px 0 0 #149EDA; padding: 20px; display: flex; flex-direction: column; gap: 8px">
+        <span style="font-weight: 800; font-size: 12px; letter-spacing: 0.04em; text-transform: uppercase; color: #0E7BAB">What happens next</span>
+        <p style="margin: 0; font-weight: 500; font-size: 16px; line-height: 1.45">The server flattens and sharpens each page, reads it three times, and checks GSTIN, HSN and totals. Green fields are saved; yellow and red ones wait for you in Review.</p>
+      </div>
+    </aside>
+  </section>
+
+  <footer style="margin-top: auto; background: #FE4587; border-top: 3px solid #111111; padding: 20px 48px; display: flex; flex-wrap: wrap; align-items: center; gap: 24px">
+    <img src="/_blob/68449bc38dce44db8c1eef99dd613fc5" alt="PouchWale" style="height: 28px; width: auto">
+    <span style="font-weight: 700; font-size: 19px; color: #FFFFFF">Gujarat Print Pack Publication Pvt Ltd · Offline server 192.168.10.10</span>
+    <span style="margin-left: auto; font-weight: 700; font-size: 19px; color: #F3E33F">Accounts DAM v1.0</span>
+  </footer>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1280,"height":1040}}'>
+class Component extends DCLogic {
+  renderVals() { return {}; }
+}
+</script>
+</body>
+</html>

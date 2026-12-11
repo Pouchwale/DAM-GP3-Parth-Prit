@@ -1,0 +1,140 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Invoice DAM — Review document</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Mada:wght@700;900&family=Mulish:wght@500;600;700;800&display=swap">
+<style>
+body{margin:0}
+a{color:#111111}a:hover{color:#D52A6C}
+.nav a{text-decoration:none}
+.btn:hover{background:#D52A6C}
+.btn:active{transform:translate(2px,2px);box-shadow:2px 2px 0 0 #111111}
+.ok:hover{background:#D9C92A}
+input:focus{outline:3px solid #FE4587;outline-offset:2px}
+</style>
+</helmet>
+<div style="font-family: 'Mulish', system-ui, sans-serif; color: #111111; background: #FFFFFF; min-height: 100%; display: flex; flex-direction: column">
+
+  <header style="background: #F3E33F; border-bottom: 3px solid #111111; padding: 0 48px; display: flex; flex-wrap: wrap; align-items: center; gap: 32px; min-height: 76px">
+    <a href="Main.dc.html" style="display: flex; align-items: center"><img src="/_blob/08cb749e5cf9e3d3bad872c61d8614ef" alt="PouchWale" style="height: 36px; width: auto"></a>
+    <span style="font-weight: 800; font-size: 12px; letter-spacing: 0.04em; text-transform: uppercase; border: 2px solid #111111; border-radius: 999px; padding: 6px 12px; background: #FFFFFF">Invoice DAM</span>
+    <nav class="nav" style="display: flex; flex-wrap: wrap; gap: 24px; font-weight: 800; font-size: 14px; letter-spacing: 0.04em; text-transform: uppercase; margin-left: auto">
+      <a href="Main.dc.html">Home</a>
+      <a href="WebUpload.dc.html">Upload</a>
+      <a href="WebReview.dc.html" style="border-bottom: 3px solid #111111; padding-bottom: 2px">Review · 7</a>
+      <a href="Main.dc.html">Search</a>
+      <a href="WebAdminStorage.dc.html">Admin</a>
+    </nav>
+    <span style="font-weight: 700; font-size: 14px; background: #FFFFFF; border: 2px solid #111111; border-radius: 999px; padding: 8px 14px">Devyani · Accounts</span>
+  </header>
+
+  <section style="background: #FF561D; border-bottom: 3px solid #111111; padding: 24px 48px; display: flex; flex-wrap: wrap; align-items: center; gap: 20px">
+    <div style="display: flex; flex-direction: column; gap: 6px; flex: 1 1 420px">
+      <p style="margin: 0; font-weight: 800; font-size: 14px; letter-spacing: 0.04em; text-transform: uppercase; color: #F3E33F">Review 1 of 7 · Purchase invoice · uploaded 04/12/2026 by Devyani</p>
+      <h1 style="margin: 0; font-family: 'Mada', system-ui, sans-serif; font-weight: 900; font-size: 40px; line-height: 0.92; text-transform: uppercase; color: #FFFFFF">Shikha Trading Co. · Inv 940</h1>
+    </div>
+    <div style="display: flex; flex-wrap: wrap; gap: 10px">
+      <span style="font-weight: 800; font-size: 12px; letter-spacing: 0.04em; text-transform: uppercase; background: #FFFFFF; border: 2px solid #111111; border-radius: 999px; padding: 8px 14px">11 green</span>
+      <span style="font-weight: 800; font-size: 12px; letter-spacing: 0.04em; text-transform: uppercase; background: #F3E33F; border: 2px solid #111111; border-radius: 999px; padding: 8px 14px">2 yellow</span>
+      <span style="font-weight: 800; font-size: 12px; letter-spacing: 0.04em; text-transform: uppercase; background: #FE4587; color: #FFFFFF; border: 2px solid #111111; border-radius: 999px; padding: 8px 14px">1 red</span>
+    </div>
+  </section>
+
+  <section style="padding: 32px 48px; display: flex; flex-wrap: wrap; gap: 32px; align-items: flex-start">
+    <div style="flex: 1 1 460px; min-width: 0; display: flex; flex-direction: column; gap: 12px">
+      <div data-picture-slot style="width: 100%; aspect-ratio: 3 / 4; background: #FAF1A6; border: 2px solid #111111; border-radius: 12px; box-shadow: 6px 6px 0 0 #111111; display: flex; align-items: center; justify-content: center; font-weight: 700; font-size: 16px; color: #111111">Scanned invoice image · scroll and pinch to zoom</div>
+      <div style="display: flex; flex-wrap: wrap; gap: 10px">
+        <button type="button" style="font-family: 'Mulish', system-ui, sans-serif; font-weight: 800; font-size: 12px; letter-spacing: 0.04em; text-transform: uppercase; background: #FFFFFF; border: 2px solid #111111; border-radius: 999px; padding: 8px 14px; cursor: pointer">Zoom to field</button>
+        <button type="button" style="font-family: 'Mulish', system-ui, sans-serif; font-weight: 800; font-size: 12px; letter-spacing: 0.04em; text-transform: uppercase; background: #FFFFFF; border: 2px solid #111111; border-radius: 999px; padding: 8px 14px; cursor: pointer">Full text</button>
+        <button type="button" style="font-family: 'Mulish', system-ui, sans-serif; font-weight: 800; font-size: 12px; letter-spacing: 0.04em; text-transform: uppercase; background: #FFFFFF; border: 2px solid #111111; border-radius: 999px; padding: 8px 14px; cursor: pointer">Re-run OCR</button>
+        <button type="button" style="font-family: 'Mulish', system-ui, sans-serif; font-weight: 800; font-size: 12px; letter-spacing: 0.04em; text-transform: uppercase; background: #FFFFFF; border: 2px solid #111111; border-radius: 999px; padding: 8px 14px; cursor: pointer">Download original</button>
+      </div>
+    </div>
+
+    <form style="flex: 1 1 520px; min-width: 0; display: flex; flex-direction: column; gap: 16px">
+      <h2 style="margin: 0; font-family: 'Mada', system-ui, sans-serif; font-weight: 900; font-size: 32px; line-height: 0.92; text-transform: uppercase">Check these first</h2>
+
+      <div style="background: #FFFFFF; border: 2px solid #111111; border-radius: 12px; box-shadow: 6px 6px 0 0 #FE4587; padding: 16px; display: flex; flex-direction: column; gap: 12px">
+        <div style="display: flex; flex-wrap: wrap; align-items: center; gap: 10px">
+          <span style="font-weight: 800; font-size: 12px; letter-spacing: 0.04em; text-transform: uppercase; background: #FE4587; color: #FFFFFF; border: 2px solid #111111; border-radius: 999px; padding: 4px 12px">Red</span>
+          <label for="buyer_gstin" style="font-weight: 800; font-size: 14px; letter-spacing: 0.04em; text-transform: uppercase">Buyer GSTIN</label>
+          <span style="margin-left: auto; font-weight: 600; font-size: 14px; color: #4A4A4A">Checksum failed · handwritten</span>
+        </div>
+        <div style="display: flex; flex-wrap: wrap; gap: 12px; align-items: center">
+          <div data-picture-slot style="width: 220px; height: 56px; background: #FAF1A6; border: 2px solid #111111; border-radius: 6px; display: flex; align-items: center; justify-content: center; font-weight: 600; font-size: 12px">Crop of the GSTIN box</div>
+          <input id="buyer_gstin" type="text" value="24AAFFF8437M122" style="flex: 1 1 200px; min-width: 0; font-family: 'Mulish', system-ui, sans-serif; font-weight: 700; font-size: 18px; letter-spacing: 0.04em; border: 2px solid #111111; border-radius: 12px; padding: 12px 16px">
+        </div>
+        <p style="margin: 0; font-weight: 600; font-size: 14px; color: #4A4A4A">Pass 2 read M122, pass 3 read M1Z2. The last character must be a check digit — Z is likely. Buyer list match: Flexo Art, GSTIN 24AAFFF8437M1Z2.</p>
+        <div style="display: flex; flex-wrap: wrap; gap: 10px">
+          <button class="btn" type="button" style="font-family: 'Mulish', system-ui, sans-serif; font-weight: 800; font-size: 12px; letter-spacing: 0.04em; text-transform: uppercase; color: #FFFFFF; background: #FE4587; border: 2px solid #111111; border-radius: 999px; padding: 10px 18px; box-shadow: 4px 4px 0 0 #111111; cursor: pointer">Use 24AAFFF8437M1Z2</button>
+          <button type="button" style="font-family: 'Mulish', system-ui, sans-serif; font-weight: 800; font-size: 12px; letter-spacing: 0.04em; text-transform: uppercase; background: #FFFFFF; border: 2px solid #111111; border-radius: 999px; padding: 10px 18px; cursor: pointer">Keep my typed value</button>
+        </div>
+      </div>
+
+      <div style="background: #FFFFFF; border: 2px solid #111111; border-radius: 12px; box-shadow: 6px 6px 0 0 #F3E33F; padding: 16px; display: flex; flex-direction: column; gap: 12px">
+        <div style="display: flex; flex-wrap: wrap; align-items: center; gap: 10px">
+          <span style="font-weight: 800; font-size: 12px; letter-spacing: 0.04em; text-transform: uppercase; background: #F3E33F; border: 2px solid #111111; border-radius: 999px; padding: 4px 12px">Yellow</span>
+          <label for="po_no" style="font-weight: 800; font-size: 14px; letter-spacing: 0.04em; text-transform: uppercase">PO number</label>
+          <span style="margin-left: auto; font-weight: 600; font-size: 14px; color: #4A4A4A">Found in margin note</span>
+        </div>
+        <div style="display: flex; flex-wrap: wrap; gap: 12px; align-items: center">
+          <div data-picture-slot style="width: 220px; height: 56px; background: #FAF1A6; border: 2px solid #111111; border-radius: 6px; display: flex; align-items: center; justify-content: center; font-weight: 600; font-size: 12px">Crop of the margin</div>
+          <input id="po_no" type="text" value="54, 48" style="flex: 1 1 200px; min-width: 0; font-family: 'Mulish', system-ui, sans-serif; font-weight: 700; font-size: 18px; border: 2px solid #111111; border-radius: 12px; padding: 12px 16px">
+          <button class="ok" type="button" style="font-family: 'Mulish', system-ui, sans-serif; font-weight: 800; font-size: 12px; letter-spacing: 0.04em; text-transform: uppercase; background: #F3E33F; border: 2px solid #111111; border-radius: 999px; padding: 10px 18px; box-shadow: 4px 4px 0 0 #111111; cursor: pointer">Confirm</button>
+        </div>
+      </div>
+
+      <div style="background: #FFFFFF; border: 2px solid #111111; border-radius: 12px; box-shadow: 6px 6px 0 0 #F3E33F; padding: 16px; display: flex; flex-direction: column; gap: 12px">
+        <div style="display: flex; flex-wrap: wrap; align-items: center; gap: 10px">
+          <span style="font-weight: 800; font-size: 12px; letter-spacing: 0.04em; text-transform: uppercase; background: #F3E33F; border: 2px solid #111111; border-radius: 999px; padding: 4px 12px">Yellow</span>
+          <label for="total" style="font-weight: 800; font-size: 14px; letter-spacing: 0.04em; text-transform: uppercase">Grand total</label>
+          <span style="margin-left: auto; font-weight: 600; font-size: 14px; color: #4A4A4A">Sum is 47,849 · written 47,848</span>
+        </div>
+        <div style="display: flex; flex-wrap: wrap; gap: 12px; align-items: center">
+          <div data-picture-slot style="width: 220px; height: 56px; background: #FAF1A6; border: 2px solid #111111; border-radius: 6px; display: flex; align-items: center; justify-content: center; font-weight: 600; font-size: 12px">Crop of the total box</div>
+          <input id="total" type="text" value="47848" style="flex: 1 1 200px; min-width: 0; font-family: 'Mulish', system-ui, sans-serif; font-weight: 700; font-size: 18px; border: 2px solid #111111; border-radius: 12px; padding: 12px 16px">
+          <button class="ok" type="button" style="font-family: 'Mulish', system-ui, sans-serif; font-weight: 800; font-size: 12px; letter-spacing: 0.04em; text-transform: uppercase; background: #F3E33F; border: 2px solid #111111; border-radius: 999px; padding: 10px 18px; box-shadow: 4px 4px 0 0 #111111; cursor: pointer">Confirm</button>
+        </div>
+        <p style="margin: 0; font-weight: 600; font-size: 14px; color: #4A4A4A">Amount in words reads forty seven thousand eight hundred forty eight, so 47,848 is the clerk's rounding. Confirm to accept.</p>
+      </div>
+
+      <h2 style="margin: 8px 0 0; font-family: 'Mada', system-ui, sans-serif; font-weight: 900; font-size: 24px; line-height: 0.92; text-transform: uppercase">Green · auto-accepted</h2>
+      <div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px 16px; font-size: 14px">
+        <div style="display: flex; flex-direction: column; gap: 2px; border-bottom: 2px solid #111111; padding-bottom: 8px"><span style="font-weight: 800; font-size: 12px; letter-spacing: 0.04em; text-transform: uppercase; color: #4A4A4A">Vendor</span><span style="font-weight: 700">Shikha Trading Co.</span></div>
+        <div style="display: flex; flex-direction: column; gap: 2px; border-bottom: 2px solid #111111; padding-bottom: 8px"><span style="font-weight: 800; font-size: 12px; letter-spacing: 0.04em; text-transform: uppercase; color: #4A4A4A">Vendor GSTIN</span><span style="font-weight: 700">24AGSPS6280N1ZG</span></div>
+        <div style="display: flex; flex-direction: column; gap: 2px; border-bottom: 2px solid #111111; padding-bottom: 8px"><span style="font-weight: 800; font-size: 12px; letter-spacing: 0.04em; text-transform: uppercase; color: #4A4A4A">Invoice no. · date</span><span style="font-weight: 700">940 · 04/12/2026</span></div>
+        <div style="display: flex; flex-direction: column; gap: 2px; border-bottom: 2px solid #111111; padding-bottom: 8px"><span style="font-weight: 800; font-size: 12px; letter-spacing: 0.04em; text-transform: uppercase; color: #4A4A4A">Buyer</span><span style="font-weight: 700">Flexo Art, Mehsana</span></div>
+        <div style="display: flex; flex-direction: column; gap: 2px; border-bottom: 2px solid #111111; padding-bottom: 8px"><span style="font-weight: 800; font-size: 12px; letter-spacing: 0.04em; text-transform: uppercase; color: #4A4A4A">Line 1</span><span style="font-weight: 700">Arobond 58 · HSN 35069190 · 100 kg × 203</span></div>
+        <div style="display: flex; flex-direction: column; gap: 2px; border-bottom: 2px solid #111111; padding-bottom: 8px"><span style="font-weight: 800; font-size: 12px; letter-spacing: 0.04em; text-transform: uppercase; color: #4A4A4A">Line 2</span><span style="font-weight: 700">Arocryl 845 · HSN 39059100 · 150 kg × 135</span></div>
+        <div style="display: flex; flex-direction: column; gap: 2px; border-bottom: 2px solid #111111; padding-bottom: 8px"><span style="font-weight: 800; font-size: 12px; letter-spacing: 0.04em; text-transform: uppercase; color: #4A4A4A">Taxable · CGST · SGST</span><span style="font-weight: 700">40,550 · 3,649.50 · 3,649.50</span></div>
+        <div style="display: flex; flex-direction: column; gap: 2px; border-bottom: 2px solid #111111; padding-bottom: 8px"><span style="font-weight: 800; font-size: 12px; letter-spacing: 0.04em; text-transform: uppercase; color: #4A4A4A">Linked challan</span><span style="font-weight: 700">GR 58 · 04/12/2026</span></div>
+      </div>
+
+      <div style="display: flex; flex-wrap: wrap; gap: 12px; align-items: center; padding-top: 8px">
+        <button class="btn" type="submit" style="font-family: 'Mulish', system-ui, sans-serif; font-weight: 800; font-size: 14px; letter-spacing: 0.04em; text-transform: uppercase; color: #FFFFFF; background: #FE4587; border: 2px solid #111111; border-radius: 999px; padding: 14px 28px; box-shadow: 6px 6px 0 0 #111111; cursor: pointer">Mark complete and next</button>
+        <button type="button" style="font-family: 'Mulish', system-ui, sans-serif; font-weight: 800; font-size: 14px; letter-spacing: 0.04em; text-transform: uppercase; background: #FFFFFF; border: 2px solid #111111; border-radius: 999px; padding: 14px 22px; cursor: pointer">Skip for now</button>
+        <span style="font-weight: 600; font-size: 14px; color: #4A4A4A">Red fields must be fixed before completing.</span>
+      </div>
+    </form>
+  </section>
+
+  <footer style="margin-top: auto; background: #FE4587; border-top: 3px solid #111111; padding: 20px 48px; display: flex; flex-wrap: wrap; align-items: center; gap: 24px">
+    <img src="/_blob/68449bc38dce44db8c1eef99dd613fc5" alt="PouchWale" style="height: 28px; width: auto">
+    <span style="font-weight: 700; font-size: 19px; color: #FFFFFF">Gujarat Print Pack Publication Pvt Ltd · Offline server 192.168.10.10</span>
+    <span style="margin-left: auto; font-weight: 700; font-size: 19px; color: #F3E33F">Accounts DAM v1.0</span>
+  </footer>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1280,"height":1400}}'>
+class Component extends DCLogic {
+  renderVals() { return {}; }
+}
+</script>
+</body>
+</html>

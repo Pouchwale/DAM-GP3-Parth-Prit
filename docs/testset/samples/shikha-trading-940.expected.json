@@ -1,0 +1,34 @@
+{
+  "_note": "Hand-checked answer key for the sample photo. Values marked in _review are hard for OCR on purpose; the pipeline should flag them yellow or red, not guess.",
+  "doc_type": "purchase_invoice",
+  "company": "Gujarat Print Pack Publication (GP3)",
+  "department": "Accounts",
+  "vendor_name": "Shikha Trading Co.",
+  "vendor_gstin": "24AGSPS6280N1ZG",
+  "buyer_name": "Flexo Art",
+  "buyer_gstin": "24AAFFF8437M1Z2",
+  "invoice_no": "940",
+  "invoice_date": "2026-12-04",
+  "po_no": ["54", "48"],
+  "goods_receipt_no": "58",
+  "state_code": "24",
+  "line_items": [
+    {"description": "AROBOND 58 (50 kg x 2 can)", "hsn": "35069190", "qty": "100", "unit": "kg", "rate": "203.00", "amount": "20300.00"},
+    {"description": "AROCRYL 845 (50 kg x 3 can)", "hsn": "39059100", "qty": "150", "unit": "kg", "rate": "135.00", "amount": "20250.00"}
+  ],
+  "taxable_total": "40550.00",
+  "cgst_rate": "9",
+  "cgst": "3649.50",
+  "sgst_rate": "9",
+  "sgst": "3649.50",
+  "igst": "0.00",
+  "total_tax": "7298.00",
+  "grand_total": "47848.00",
+  "amount_words": "Forty seven thousand eight hundred forty eight",
+  "_review": {
+    "buyer_gstin": "Handwritten Z looks like 2; checksum must catch 24AAFFF8437M122",
+    "po_no": "Written in the top margin, outside any box",
+    "grand_total": "Lines and taxes sum to 47849; clerk wrote 47848 (amount in words agrees with 47848). Expect yellow, not red.",
+    "buyer_name": "Handwriting reads like FletoArt; must snap to Flexo Art from the parties list"
+  }
+}

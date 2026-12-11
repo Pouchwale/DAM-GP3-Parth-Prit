@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Invoice DAM app — Review fields</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Mada:wght@700;900&family=Mulish:wght@500;600;700;800&display=swap">
+<style>
+body{margin:0}
+a{color:#111111;text-decoration:none}a:hover{color:#D52A6C}
+.btn:hover{background:#D52A6C}
+.btn:active{transform:translate(2px,2px);box-shadow:2px 2px 0 0 #111111}
+input:focus{outline:3px solid #FE4587;outline-offset:2px}
+</style>
+</helmet>
+<div style="width: 390px; height: 844px; box-sizing: border-box; font-family: 'Mulish', system-ui, sans-serif; color: #111111; background: #FFFFFF; display: flex; flex-direction: column; overflow: hidden">
+
+  <header style="background: #FF561D; border-bottom: 3px solid #111111; padding: 14px 20px 18px; display: flex; flex-direction: column; gap: 10px">
+    <div style="display: flex; align-items: center; gap: 12px">
+      <a href="AppHome.dc.html" aria-label="Back to home" style="width: 44px; height: 44px; display: flex; align-items: center; justify-content: center; background: #FFFFFF; border: 2px solid #111111; border-radius: 999px"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#111111" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m15 18-6-6 6-6"></path></svg></a>
+      <span style="font-weight: 800; font-size: 12px; letter-spacing: 0.04em; text-transform: uppercase; color: #F3E33F">Review 1 of 7</span>
+      <span style="margin-left: auto; display: flex; gap: 6px">
+        <span style="font-weight: 800; font-size: 11px; background: #FFFFFF; border: 2px solid #111111; border-radius: 999px; padding: 4px 9px">11</span>
+        <span style="font-weight: 800; font-size: 11px; background: #F3E33F; border: 2px solid #111111; border-radius: 999px; padding: 4px 9px">2</span>
+        <span style="font-weight: 800; font-size: 11px; background: #FE4587; color: #FFFFFF; border: 2px solid #111111; border-radius: 999px; padding: 4px 9px">1</span>
+      </span>
+    </div>
+    <h1 style="margin: 0; font-family: 'Mada', system-ui, sans-serif; font-weight: 900; font-size: 28px; line-height: 0.92; text-transform: uppercase; color: #FFFFFF">Shikha Trading · 940</h1>
+  </header>
+
+  <main style="flex: 1 1 auto; min-height: 0; overflow: auto; padding: 16px 20px; display: flex; flex-direction: column; gap: 14px">
+    <div style="background: #FFFFFF; border: 2px solid #111111; border-radius: 12px; box-shadow: 5px 5px 0 0 #FE4587; padding: 14px; display: flex; flex-direction: column; gap: 10px">
+      <div style="display: flex; align-items: center; gap: 8px">
+        <span style="font-weight: 800; font-size: 11px; letter-spacing: 0.04em; text-transform: uppercase; background: #FE4587; color: #FFFFFF; border: 2px solid #111111; border-radius: 999px; padding: 3px 10px">Red</span>
+        <label for="gstin" style="font-weight: 800; font-size: 13px; letter-spacing: 0.04em; text-transform: uppercase">Buyer GSTIN</label>
+      </div>
+      <div data-picture-slot style="width: 100%; height: 64px; background: #FAF1A6; border: 2px solid #111111; border-radius: 6px; display: flex; align-items: center; justify-content: center; font-weight: 600; font-size: 12px">Zoomed crop of the handwritten GSTIN</div>
+      <input id="gstin" type="text" value="24AAFFF8437M122" style="width: 100%; box-sizing: border-box; font-family: 'Mulish', system-ui, sans-serif; font-weight: 700; font-size: 18px; letter-spacing: 0.04em; border: 2px solid #111111; border-radius: 12px; padding: 12px 14px">
+      <p style="margin: 0; font-weight: 600; font-size: 13px; color: #4A4A4A">Checksum failed. Buyer list match: Flexo Art, 24AAFFF8437M1Z2.</p>
+      <button class="btn" type="button" style="font-family: 'Mulish', system-ui, sans-serif; font-weight: 800; font-size: 12px; letter-spacing: 0.04em; text-transform: uppercase; color: #FFFFFF; background: #FE4587; border: 2px solid #111111; border-radius: 999px; padding: 12px 16px; box-shadow: 4px 4px 0 0 #111111; cursor: pointer; min-height: 44px">Use 24AAFFF8437M1Z2</button>
+    </div>
+
+    <div style="background: #FFFFFF; border: 2px solid #111111; border-radius: 12px; box-shadow: 5px 5px 0 0 #F3E33F; padding: 14px; display: flex; flex-direction: column; gap: 10px">
+      <div style="display: flex; align-items: center; gap: 8px">
+        <span style="font-weight: 800; font-size: 11px; letter-spacing: 0.04em; text-transform: uppercase; background: #F3E33F; border: 2px solid #111111; border-radius: 999px; padding: 3px 10px">Yellow</span>
+        <label for="po" style="font-weight: 800; font-size: 13px; letter-spacing: 0.04em; text-transform: uppercase">PO number</label>
+      </div>
+      <div data-picture-slot style="width: 100%; height: 64px; background: #FAF1A6; border: 2px solid #111111; border-radius: 6px; display: flex; align-items: center; justify-content: center; font-weight: 600; font-size: 12px">Crop of the margin note</div>
+      <div style="display: flex; gap: 10px">
+        <input id="po" type="text" value="54, 48" style="flex: 1 1 auto; min-width: 0; font-family: 'Mulish', system-ui, sans-serif; font-weight: 700; font-size: 18px; border: 2px solid #111111; border-radius: 12px; padding: 12px 14px">
+        <button type="button" style="font-family: 'Mulish', system-ui, sans-serif; font-weight: 800; font-size: 12px; letter-spacing: 0.04em; text-transform: uppercase; background: #F3E33F; border: 2px solid #111111; border-radius: 999px; padding: 0 16px; box-shadow: 4px 4px 0 0 #111111; cursor: pointer; min-height: 44px">OK</button>
+      </div>
+    </div>
+
+    <div style="background: #FFFFFF; border: 2px solid #111111; border-radius: 12px; box-shadow: 5px 5px 0 0 #F3E33F; padding: 14px; display: flex; flex-direction: column; gap: 10px">
+      <div style="display: flex; align-items: center; gap: 8px">
+        <span style="font-weight: 800; font-size: 11px; letter-spacing: 0.04em; text-transform: uppercase; background: #F3E33F; border: 2px solid #111111; border-radius: 999px; padding: 3px 10px">Yellow</span>
+        <label for="total" style="font-weight: 800; font-size: 13px; letter-spacing: 0.04em; text-transform: uppercase">Grand total</label>
+      </div>
+      <div style="display: flex; gap: 10px">
+        <input id="total" type="text" value="47848" style="flex: 1 1 auto; min-width: 0; font-family: 'Mulish', system-ui, sans-serif; font-weight: 700; font-size: 18px; border: 2px solid #111111; border-radius: 12px; padding: 12px 14px">
+        <button type="button" style="font-family: 'Mulish', system-ui, sans-serif; font-weight: 800; font-size: 12px; letter-spacing: 0.04em; text-transform: uppercase; background: #F3E33F; border: 2px solid #111111; border-radius: 999px; padding: 0 16px; box-shadow: 4px 4px 0 0 #111111; cursor: pointer; min-height: 44px">OK</button>
+      </div>
+      <p style="margin: 0; font-weight: 600; font-size: 13px; color: #4A4A4A">Lines sum to 47,849; amount in words says 47,848.</p>
+    </div>
+
+    <p style="margin: 4px 0 0; font-weight: 800; font-size: 12px; letter-spacing: 0.04em; text-transform: uppercase; color: #4A4A4A">11 green fields auto-accepted · tap to see</p>
+  </main>
+
+  <div style="background: #F3E33F; border-top: 3px solid #111111; padding: 12px 20px 20px; display: flex; gap: 10px">
+    <a href="AppHome.dc.html" style="flex: 0 0 auto; display: flex; align-items: center; font-weight: 800; font-size: 12px; letter-spacing: 0.04em; text-transform: uppercase; background: #FFFFFF; border: 2px solid #111111; border-radius: 999px; padding: 0 18px; min-height: 48px">Skip</a>
+    <a href="AppDocument.dc.html" class="btn" style="flex: 1 1 auto; display: flex; align-items: center; justify-content: center; font-weight: 800; font-size: 13px; letter-spacing: 0.04em; text-transform: uppercase; color: #FFFFFF; background: #FE4587; border: 2px solid #111111; border-radius: 999px; padding: 0 18px; min-height: 48px; box-shadow: 4px 4px 0 0 #111111">Mark complete · next</a>
+  </div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+  renderVals() { return {}; }
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Invoice DAM app — Document</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Mada:wght@700;900&family=Mulish:wght@500;600;700;800&display=swap">
+<style>
+body{margin:0}
+a{color:#111111;text-decoration:none}a:hover{color:#D52A6C}
+.btn:active{transform:translate(2px,2px);box-shadow:2px 2px 0 0 #111111}
+</style>
+</helmet>
+<div style="width: 390px; height: 844px; box-sizing: border-box; font-family: 'Mulish', system-ui, sans-serif; color: #111111; background: #FFFFFF; display: flex; flex-direction: column; overflow: hidden">
+
+  <header style="background: #149EDA; border-bottom: 3px solid #111111; padding: 14px 20px 18px; display: flex; flex-direction: column; gap: 10px">
+    <div style="display: flex; align-items: center; gap: 12px">
+      <a href="AppHome.dc.html" aria-label="Back to home" style="width: 44px; height: 44px; display: flex; align-items: center; justify-content: center; background: #FFFFFF; border: 2px solid #111111; border-radius: 999px"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#111111" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m15 18-6-6 6-6"></path></svg></a>
+      <span style="font-weight: 800; font-size: 12px; letter-spacing: 0.04em; text-transform: uppercase; color: #F3E33F">Purchase invoice · complete</span>
+      <a href="AppHome.dc.html" aria-label="Share" style="margin-left: auto; width: 44px; height: 44px; display: flex; align-items: center; justify-content: center; background: #FFFFFF; border: 2px solid #111111; border-radius: 999px"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#111111" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12v8a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-8"></path><path d="m16 6-4-4-4 4"></path><path d="M12 2v13"></path></svg></a>
+    </div>
+    <h1 style="margin: 0; font-family: 'Mada', system-ui, sans-serif; font-weight: 900; font-size: 28px; line-height: 0.92; text-transform: uppercase; color: #FFFFFF">Shikha Trading · 940</h1>
+  </header>
+
+  <main style="flex: 1 1 auto; min-height: 0; overflow: auto; display: flex; flex-direction: column">
+    <div data-picture-slot style="width: 100%; height: 300px; flex-shrink: 0; background: #FAF1A6; border-bottom: 3px solid #111111; display: flex; align-items: center; justify-content: center; font-weight: 700; font-size: 14px">Invoice image · pinch to zoom</div>
+
+    <div style="padding: 16px 20px; display: flex; flex-direction: column; gap: 14px">
+      <div style="display: flex; gap: 10px; flex-wrap: wrap">
+        <span style="font-weight: 800; font-size: 11px; letter-spacing: 0.04em; text-transform: uppercase; background: #FFFFFF; border: 2px solid #111111; border-radius: 999px; padding: 5px 10px">04/12/2026</span>
+        <span style="font-weight: 800; font-size: 11px; letter-spacing: 0.04em; text-transform: uppercase; background: #FFFFFF; border: 2px solid #111111; border-radius: 999px; padding: 5px 10px">PO 54, 48</span>
+        <a href="AppDocument.dc.html" style="font-weight: 800; font-size: 11px; letter-spacing: 0.04em; text-transform: uppercase; background: #149EDA; color: #FFFFFF; border: 2px solid #111111; border-radius: 999px; padding: 5px 10px">Challan GR 58</a>
+      </div>
+
+      <div style="background: #F3E33F; border: 2px solid #111111; border-radius: 12px; box-shadow: 5px 5px 0 0 #111111; padding: 14px; display: flex; justify-content: space-between; align-items: flex-end; gap: 12px">
+        <span style="display: flex; flex-direction: column; gap: 2px">
+          <span style="font-weight: 800; font-size: 11px; letter-spacing: 0.04em; text-transform: uppercase">Grand total</span>
+          <span style="font-family: 'Mada', system-ui, sans-serif; font-weight: 900; font-size: 36px; line-height: 0.92">Rs 47,848</span>
+        </span>
+        <span style="font-weight: 600; font-size: 12px; text-align: right">Taxable 40,550<br>CGST 3,649.50 · SGST 3,649.50</span>
+      </div>
+
+      <div style="display: flex; flex-direction: column; font-size: 14px">
+        <div style="display: flex; justify-content: space-between; gap: 12px; padding: 10px 0; border-bottom: 2px solid #111111"><span style="font-weight: 800; font-size: 11px; letter-spacing: 0.04em; text-transform: uppercase; color: #4A4A4A">Vendor</span><span style="font-weight: 700; text-align: right">Shikha Trading Co.</span></div>
+        <div style="display: flex; justify-content: space-between; gap: 12px; padding: 10px 0; border-bottom: 2px solid #111111"><span style="font-weight: 800; font-size: 11px; letter-spacing: 0.04em; text-transform: uppercase; color: #4A4A4A">Vendor GSTIN</span><span style="font-weight: 700; text-align: right">24AGSPS6280N1ZG</span></div>
+        <div style="display: flex; justify-content: space-between; gap: 12px; padding: 10px 0; border-bottom: 2px solid #111111"><span style="font-weight: 800; font-size: 11px; letter-spacing: 0.04em; text-transform: uppercase; color: #4A4A4A">Buyer</span><span style="font-weight: 700; text-align: right">Flexo Art · 24AAFFF8437M1Z2</span></div>
+        <div style="display: flex; justify-content: space-between; gap: 12px; padding: 10px 0; border-bottom: 2px solid #111111"><span style="font-weight: 800; font-size: 11px; letter-spacing: 0.04em; text-transform: uppercase; color: #4A4A4A">Line 1</span><span style="font-weight: 700; text-align: right">Arobond 58 · 100 kg × 203</span></div>
+        <div style="display: flex; justify-content: space-between; gap: 12px; padding: 10px 0; border-bottom: 2px solid #111111"><span style="font-weight: 800; font-size: 11px; letter-spacing: 0.04em; text-transform: uppercase; color: #4A4A4A">Line 2</span><span style="font-weight: 700; text-align: right">Arocryl 845 · 150 kg × 135</span></div>
+        <div style="display: flex; justify-content: space-between; gap: 12px; padding: 10px 0"><span style="font-weight: 800; font-size: 11px; letter-spacing: 0.04em; text-transform: uppercase; color: #4A4A4A">Confirmed by</span><span style="font-weight: 700; text-align: right">Devyani · 04/12/2026 16:42</span></div>
+      </div>
+
+      <div style="display: flex; gap: 10px">
+        <a href="AppDocument.dc.html" style="flex: 1 1 0; display: flex; align-items: center; justify-content: center; font-weight: 800; font-size: 12px; letter-spacing: 0.04em; text-transform: uppercase; background: #FFFFFF; border: 2px solid #111111; border-radius: 999px; min-height: 44px">Full text</a>
+        <a href="AppReview.dc.html" style="flex: 1 1 0; display: flex; align-items: center; justify-content: center; font-weight: 800; font-size: 12px; letter-spacing: 0.04em; text-transform: uppercase; background: #FFFFFF; border: 2px solid #111111; border-radius: 999px; min-height: 44px">Edit fields</a>
+      </div>
+    </div>
+  </main>
+
+  <nav aria-label="Main" style="background: #F3E33F; border-top: 3px solid #111111; padding: 10px 12px 18px; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 4px; font-weight: 800; font-size: 11px; letter-spacing: 0.04em; text-transform: uppercase; text-align: center">
+    <a href="AppHome.dc.html" style="display: flex; flex-direction: column; align-items: center; gap: 4px; padding: 6px 0"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#111111" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m3 11 9-8 9 8v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"></path></svg>Home</a>
+    <a href="AppScanSetup.dc.html" style="display: flex; flex-direction: column; align-items: center; gap: 4px; padding: 6px 0"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#111111" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M14.5 4h-5L7 7H4a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V9a2 2 0 0 0-2-2h-3l-2.5-3z"></path><circle cx="12" cy="13" r="3"></circle></svg>Scan</a>
+    <a href="AppReview.dc.html" style="display: flex; flex-direction: column; align-items: center; gap: 4px; padding: 6px 0"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#111111" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M9 11l3 3L22 4"></path><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"></path></svg>Review</a>
+    <a href="AppHome.dc.html" style="display: flex; flex-direction: column; align-items: center; gap: 4px; padding: 6px 0; background: #FFFFFF; border: 2px solid #111111; border-radius: 12px"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#111111" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"></circle><path d="m21 21-4.3-4.3"></path></svg>Search</a>
+  </nav>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+  renderVals() { return {}; }
+}
+</script>
+</body>
+</html>

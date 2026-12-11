@@ -1,0 +1,147 @@
+{
+  "name": "PouchWale",
+  "version": 1,
+  "color": {
+    "themes": [{ "id": "light", "name": "Brand" }],
+    "tokens": [
+      { "name": "pw-yellow", "value": "#F3E33F", "usage": "Sun. Default energetic full-bleed field (nav, hero). Ink text on it (14.3:1). Pink or orange on it only for display headlines 48px+ (2.5:1 — brand pairing, below WCAG for smaller text)." },
+      { "name": "pw-pink", "value": "#FE4587", "usage": "Magenta. Attention pop: primary CTA fill, feature sections, footer/contact strip, headlines on yellow, focus ring. White text on it is 3.3:1 — use white only at 19px bold+ or 24px+." },
+      { "name": "pw-blue", "value": "#149EDA", "usage": "Cerulean. Cool counter-balance, 'trust' and 'Why' pages. White text on it is 3.0:1 — large/bold text only; yellow on it (2.3:1) for display headlines only." },
+      { "name": "pw-orange", "value": "#FF561D", "usage": "Vermilion. Heat / CTA accent / 'leading brands' hero. White text on it is 3.2:1 — large/bold text only." },
+      { "name": "pw-white", "value": "#FFFFFF", "usage": "The only neutral. Type on saturated fields, card and form surfaces." },
+      { "name": "pw-ink", "value": "#111111", "usage": "Near-black. Body copy on white and yellow, every border and every hard shadow." },
+
+      { "name": "pw-yellow-tint", "value": "#FAF1A6", "usage": "Soft yellow surface; ink text on it." },
+      { "name": "pw-yellow-shade", "value": "#D9C92A", "usage": "Hover fill for yellow buttons and chips; ink text on it (11.1:1)." },
+      { "name": "pw-pink-tint", "value": "#FFB5D1", "usage": "Soft pink surface; ink text on it." },
+      { "name": "pw-pink-shade", "value": "#D52A6C", "usage": "Hover fill for pink buttons; white text on it (4.8:1)." },
+      { "name": "pw-blue-tint", "value": "#9CD9EE", "usage": "Soft blue surface; ink text on it." },
+      { "name": "pw-blue-shade", "value": "#0E7BAB", "usage": "Hover fill for blue buttons; white text on it (4.7:1)." },
+      { "name": "pw-orange-tint", "value": "#FFB59A", "usage": "Soft orange surface; ink text on it." },
+      { "name": "pw-orange-shade", "value": "#DB3E0B", "usage": "Hover fill for orange buttons; white text on it (4.5:1)." },
+
+      { "name": "pw-bg", "value": "{pw-white}", "usage": "Default page surface." },
+      { "name": "pw-bg-alt", "value": "{pw-yellow}", "usage": "Alternate full-bleed section field." },
+      { "name": "pw-bg-feature", "value": "{pw-pink}", "usage": "Feature section and footer field." },
+      { "name": "pw-bg-cool", "value": "{pw-blue}", "usage": "Cool section field." },
+      { "name": "pw-bg-hot", "value": "{pw-orange}", "usage": "Hot section field." },
+      { "name": "pw-fg1", "value": "{pw-ink}", "usage": "Body text on pw-bg and pw-bg-alt." },
+      { "name": "pw-fg2", "value": "#4A4A4A", "usage": "Secondary text on white (8.9:1): captions, helper text, micro labels." },
+      { "name": "pw-fg-on-color", "value": "{pw-white}", "usage": "Text on pink, blue and orange fields — large or bold text only (3.0–3.3:1)." },
+      { "name": "pw-fg-accent", "value": "{pw-pink}", "usage": "Eyebrows and accent words on white (3.3:1 — keep them bold/uppercase)." },
+      { "name": "pw-fg-accent-hot", "value": "{pw-orange}", "usage": "Hot accent words on white or yellow, display sizes." }
+    ]
+  },
+  "type": {
+    "families": {
+      "display": "'Mada', 'Archivo Black', system-ui, sans-serif",
+      "body": "'Mulish', 'Inter', system-ui, sans-serif",
+      "mono": "ui-monospace, 'SF Mono', Menlo, monospace"
+    },
+    "groups": [
+      {
+        "name": "Display",
+        "family": "display",
+        "styles": [
+          { "name": "pw-mega", "fontSize": "96px", "lineHeight": 0.92, "fontWeight": 900, "letterSpacing": "-0.01em", "sample": "LEAVE YOUR MARK", "usage": "Hero killer headline. Always uppercase, 3–5 words a line." },
+          { "name": "pw-h1", "fontSize": "72px", "lineHeight": 0.92, "fontWeight": 900, "letterSpacing": "-0.01em", "sample": "BIG IDEAS, SMALL MOQS", "usage": "Page/section opener. Uppercase." },
+          { "name": "pw-h2", "fontSize": "48px", "lineHeight": 0.92, "fontWeight": 900, "letterSpacing": "-0.01em", "sample": "LET'S TALK SHELF IMPACT", "usage": "Section headline. Uppercase." },
+          { "name": "pw-h3", "fontSize": "32px", "lineHeight": 0.92, "fontWeight": 900, "letterSpacing": "-0.01em", "sample": "STAND-UP ZIPPER", "usage": "Card and sub-section headline. Uppercase." },
+          { "name": "pw-h4", "fontSize": "24px", "lineHeight": 0.92, "fontWeight": 900, "letterSpacing": "-0.01em", "sample": "WINNING ATTENTION", "usage": "Small headline, stat labels. Uppercase." }
+        ]
+      },
+      {
+        "name": "Text",
+        "family": "body",
+        "styles": [
+          { "name": "pw-lead", "fontSize": "20px", "lineHeight": 1.45, "fontWeight": 700, "sample": "Custom packaging that's built for brands that mean business.", "usage": "Hero sub-line and intro paragraph." },
+          { "name": "pw-body", "fontSize": "16px", "lineHeight": 1.45, "fontWeight": 500, "sample": "Let your packaging do more — without costing more.", "usage": "Body copy. Sentence case, short paragraphs." },
+          { "name": "pw-eyebrow", "fontSize": "14px", "fontWeight": 800, "letterSpacing": "0.04em", "sample": "POUCH TYPE", "usage": "Uppercase label above a headline, in pw-fg-accent." },
+          { "name": "pw-small", "fontSize": "14px", "fontWeight": 600, "sample": "Rice | Pulses | Grain | Cereals | Pet Food", "usage": "Captions, market lists (pipe-separated), in pw-fg2." },
+          { "name": "pw-micro", "fontSize": "12px", "fontWeight": 700, "letterSpacing": "0.04em", "sample": "ISO 9001 · GMP", "usage": "Uppercase micro labels, legal lines, in pw-fg2." }
+        ]
+      }
+    ]
+  },
+  "spacing": {
+    "tokens": [
+      { "name": "pw-space-1", "value": "4px", "usage": "Hairline gaps, icon-to-label." },
+      { "name": "pw-space-2", "value": "8px", "usage": "Chip gaps, tight stacks." },
+      { "name": "pw-space-3", "value": "12px", "usage": "Field gaps, small card padding." },
+      { "name": "pw-space-4", "value": "16px", "usage": "Default inner padding; mobile side gutter." },
+      { "name": "pw-space-5", "value": "24px", "usage": "Card padding, grid gaps." },
+      { "name": "pw-space-6", "value": "32px", "usage": "Large card padding, block gaps." },
+      { "name": "pw-space-7", "value": "48px", "usage": "Desktop side gutter, section header gap." },
+      { "name": "pw-space-8", "value": "64px", "usage": "Section padding (compact)." },
+      { "name": "pw-space-9", "value": "96px", "usage": "Section padding (full-bleed bands)." },
+      { "name": "pw-space-10", "value": "128px", "usage": "Hero vertical padding." }
+    ]
+  },
+  "radius": {
+    "tokens": [
+      { "name": "pw-radius-0", "value": "0", "usage": "Type-led wedges, logos, product mockups (never rounded)." },
+      { "name": "pw-radius-sm", "value": "6px", "usage": "Small tags, inline highlight boxes." },
+      { "name": "pw-radius-md", "value": "12px", "usage": "Form fields, small cards." },
+      { "name": "pw-radius-lg", "value": "20px", "usage": "Cards, detail panels." },
+      { "name": "pw-radius-xl", "value": "32px", "usage": "Large feature panels, logo walls." },
+      { "name": "pw-radius-pill", "value": "999px", "usage": "Buttons, chips, circle icons — the default." }
+    ]
+  },
+  "shadow": {
+    "note": "The brand's signature 'stamped' elevation: hard offset, never blurred.",
+    "tokens": [
+      { "name": "pw-shadow-sm", "value": "0 2px 0 0 #111111", "usage": "Subtle lift on inputs and small tags." },
+      { "name": "pw-shadow-md", "value": "4px 4px 0 0 #111111", "usage": "Buttons and stamp cards at rest." },
+      { "name": "pw-shadow-lg", "value": "8px 8px 0 0 #111111", "usage": "Hovered cards, hero mockups." },
+      { "name": "pw-shadow-pop", "value": "6px 6px 0 0 #FE4587", "usage": "Hero CTAs and the toast — pink offset." }
+    ]
+  },
+  "border": {
+    "note": "Chunky ink borders only — no 1px hairlines.",
+    "tokens": [
+      { "name": "pw-border", "value": "2px solid #111111", "usage": "Buttons, cards, fields, chips (outline)." },
+      { "name": "pw-border-strong", "value": "3px solid #111111", "usage": "Hero cards and emphasis frames." }
+    ]
+  },
+  "duration": {
+    "note": "Snappy. No long fades, no parallax.",
+    "tokens": [
+      { "name": "pw-dur-fast", "value": "140ms", "usage": "Hover swaps, button press." },
+      { "name": "pw-dur-base", "value": "220ms", "usage": "Toasts, panels, color-block wipes." },
+      { "name": "pw-dur-slow", "value": "360ms", "usage": "Headline and hero reveals." }
+    ]
+  },
+  "easing": {
+    "tokens": [
+      { "name": "pw-ease", "value": "cubic-bezier(0.2, 0.8, 0.2, 1)", "usage": "Default ease for hovers and presses." },
+      { "name": "pw-ease-bounce", "value": "cubic-bezier(0.34, 1.56, 0.64, 1)", "usage": "Entrances of color blocks and headline reveals." }
+    ]
+  },
+  "fontSize": {
+    "note": "The raw type scale behind the pw-* text styles, for custom CSS.",
+    "tokens": [
+      { "name": "pw-fs-mega", "value": "96px", "usage": "Hero killer headline." },
+      { "name": "pw-fs-h1", "value": "72px", "usage": "Display h1." },
+      { "name": "pw-fs-h2", "value": "48px", "usage": "Display h2." },
+      { "name": "pw-fs-h3", "value": "32px", "usage": "Display h3." },
+      { "name": "pw-fs-h4", "value": "24px", "usage": "Display h4." },
+      { "name": "pw-fs-lead", "value": "20px", "usage": "Lead paragraph." },
+      { "name": "pw-fs-body", "value": "16px", "usage": "Body copy." },
+      { "name": "pw-fs-small", "value": "14px", "usage": "Small text, eyebrows, buttons." },
+      { "name": "pw-fs-micro", "value": "12px", "usage": "Micro labels, chips." }
+    ]
+  },
+  "lineHeight": {
+    "tokens": [
+      { "name": "pw-lh-display", "value": "0.92", "usage": "Display headlines — stacked tight." },
+      { "name": "pw-lh-body", "value": "1.45", "usage": "Body and lead copy." },
+      { "name": "pw-lh-tight", "value": "1.15", "usage": "Sub-headlines and multi-line labels." }
+    ]
+  },
+  "letterSpacing": {
+    "tokens": [
+      { "name": "pw-tracking-display", "value": "-0.01em", "usage": "Display headlines." },
+      { "name": "pw-tracking-caps", "value": "0.04em", "usage": "Uppercase body-font labels, buttons, chips." }
+    ]
+  }
+}

@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Invoice DAM app — Bulk upload</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Mada:wght@700;900&family=Mulish:wght@500;600;700;800&display=swap">
+<style>
+body{margin:0}
+a{color:#111111;text-decoration:none}a:hover{color:#D52A6C}
+.btn:hover{background:#D52A6C}
+.btn:active{transform:translate(2px,2px);box-shadow:2px 2px 0 0 #111111}
+button:focus-visible,input:focus-visible{outline:3px solid #FE4587;outline-offset:2px}
+</style>
+</helmet>
+<div style="width: 390px; height: 844px; box-sizing: border-box; font-family: 'Mulish', system-ui, sans-serif; color: #111111; background: #FFFFFF; display: flex; flex-direction: column; overflow: hidden">
+
+  <header style="background: #149EDA; border-bottom: 3px solid #111111; padding: 14px 20px 18px; display: flex; flex-direction: column; gap: 10px">
+    <div style="display: flex; align-items: center; gap: 12px">
+      <a href="AppHome.dc.html" aria-label="Back to home" style="width: 44px; height: 44px; display: flex; align-items: center; justify-content: center; background: #FFFFFF; border: 2px solid #111111; border-radius: 999px"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#111111" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m15 18-6-6 6-6"></path></svg></a>
+      <span style="font-weight: 800; font-size: 12px; letter-spacing: 0.04em; text-transform: uppercase; color: #F3E33F">Step 2 of 2 · Upload files</span>
+    </div>
+    <h1 style="margin: 0; font-family: 'Mada', system-ui, sans-serif; font-weight: 900; font-size: 32px; line-height: 0.92; text-transform: uppercase; color: #FFFFFF">Upload PDFs<br>and images</h1>
+  </header>
+
+  <div style="padding: 10px 20px; background: #F3E33F; border-bottom: 3px solid #111111; display: flex; align-items: center; gap: 10px">
+    <span style="font-weight: 800; font-size: 11px; letter-spacing: 0.04em; text-transform: uppercase; color: #FFFFFF; background: #FE4587; border: 2px solid #111111; border-radius: 999px; padding: 6px 10px; flex-shrink: 0">Purchase invoice</span>
+    <span style="font-weight: 700; font-size: 13px; min-width: 0; flex: 1 1 auto">GP3 · Accounts</span>
+    <a href="AppScanSetup.dc.html" style="flex-shrink: 0; display: flex; align-items: center; font-weight: 800; font-size: 11px; letter-spacing: 0.04em; text-transform: uppercase; background: #FFFFFF; border: 2px solid #111111; border-radius: 999px; padding: 0 12px; min-height: 44px; box-sizing: border-box">Change</a>
+  </div>
+
+  <main style="flex: 1 1 auto; min-height: 0; overflow: auto; padding: 16px 20px 20px; display: flex; flex-direction: column; gap: 14px">
+    <label for="files" style="cursor: pointer; display: flex; align-items: center; gap: 14px; background: #F3E33F; border: 3px dashed #111111; border-radius: 16px; padding: 16px; box-shadow: 6px 6px 0 0 #111111">
+      <span style="width: 52px; height: 52px; border-radius: 999px; background: #FE4587; border: 2px solid #111111; display: flex; align-items: center; justify-content: center; flex-shrink: 0"><svg aria-hidden="true" width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 16V4"></path><path d="m6 10 6-6 6 6"></path><path d="M4 20h16"></path></svg></span>
+      <span style="display: flex; flex-direction: column; gap: 3px; min-width: 0">
+        <span style="font-family: 'Mada', system-ui, sans-serif; font-weight: 900; font-size: 22px; line-height: 0.92; text-transform: uppercase">Choose files</span>
+        <span style="font-weight: 600; font-size: 12px">PDF, JPG, PNG · up to 50 at once · 50 MB each · from files, gallery or WhatsApp downloads</span>
+      </span>
+      <input id="files" type="file" multiple accept="application/pdf,image/*" style="position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0)">
+    </label>
+
+    <div style="display: flex; align-items: center; gap: 10px">
+      <h2 style="margin: 0; font-family: 'Mada', system-ui, sans-serif; font-weight: 900; font-size: 22px; line-height: 0.92; text-transform: uppercase">Selected</h2>
+      <span style="font-weight: 800; font-size: 11px; letter-spacing: 0.04em; text-transform: uppercase; background: #FFFFFF; border: 2px solid #111111; border-radius: 999px; padding: 4px 10px">4 files · 6.7 MB</span>
+      <a href="AppBulkUpload.dc.html" style="margin-left: auto; font-weight: 800; font-size: 11px; letter-spacing: 0.04em; text-transform: uppercase; color: #D52A6C; min-height: 44px; display: flex; align-items: center">Clear all</a>
+    </div>
+
+    <div style="display: flex; flex-direction: column; gap: 8px">
+      <div style="display: flex; align-items: center; gap: 10px; border: 2px solid #111111; border-radius: 12px; padding: 8px 8px 8px 10px">
+        <span style="width: 40px; height: 48px; flex-shrink: 0; background: #149EDA; border: 2px solid #111111; border-radius: 6px; display: flex; align-items: center; justify-content: center; font-weight: 800; font-size: 11px; color: #FFFFFF">PDF</span>
+        <span style="display: flex; flex-direction: column; gap: 2px; min-width: 0; flex: 1 1 auto">
+          <span style="font-weight: 700; font-size: 14px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis">scan_0412_01.pdf</span>
+          <span style="font-weight: 600; font-size: 12px; color: #4A4A4A">3 pages · 2.1 MB · 1 document</span>
+        </span>
+        <button type="button" aria-label="Remove scan_0412_01.pdf" style="width: 44px; height: 44px; flex-shrink: 0; background: #FFFFFF; border: 2px solid #111111; border-radius: 999px; display: flex; align-items: center; justify-content: center; cursor: pointer"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#111111" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M18 6 6 18"></path><path d="m6 6 12 12"></path></svg></button>
+      </div>
+      <div style="display: flex; align-items: center; gap: 10px; border: 2px solid #111111; border-radius: 12px; padding: 8px 8px 8px 10px">
+        <span style="width: 40px; height: 48px; flex-shrink: 0; background: #FAF1A6; border: 2px solid #111111; border-radius: 6px; display: flex; align-items: center; justify-content: center; font-weight: 800; font-size: 11px">JPG</span>
+        <span style="display: flex; flex-direction: column; gap: 2px; min-width: 0; flex: 1 1 auto">
+          <span style="font-weight: 700; font-size: 14px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis">IMG_2041.jpg</span>
+          <span style="font-weight: 600; font-size: 12px; color: #4A4A4A">Photo · 1.8 MB · will be flattened</span>
+        </span>
+        <button type="button" aria-label="Remove IMG_2041.jpg" style="width: 44px; height: 44px; flex-shrink: 0; background: #FFFFFF; border: 2px solid #111111; border-radius: 999px; display: flex; align-items: center; justify-content: center; cursor: pointer"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#111111" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M18 6 6 18"></path><path d="m6 6 12 12"></path></svg></button>
+      </div>
+      <div style="display: flex; align-items: center; gap: 10px; border: 2px solid #111111; border-radius: 12px; padding: 8px 8px 8px 10px">
+        <span style="width: 40px; height: 48px; flex-shrink: 0; background: #FAF1A6; border: 2px solid #111111; border-radius: 6px; display: flex; align-items: center; justify-content: center; font-weight: 800; font-size: 11px">JPG</span>
+        <span style="display: flex; flex-direction: column; gap: 2px; min-width: 0; flex: 1 1 auto">
+          <span style="font-weight: 700; font-size: 14px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis">IMG_2042.jpg</span>
+          <span style="font-weight: 600; font-size: 12px; color: #4A4A4A">Photo · 2.2 MB · will be flattened</span>
+        </span>
+        <button type="button" aria-label="Remove IMG_2042.jpg" style="width: 44px; height: 44px; flex-shrink: 0; background: #FFFFFF; border: 2px solid #111111; border-radius: 999px; display: flex; align-items: center; justify-content: center; cursor: pointer"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#111111" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M18 6 6 18"></path><path d="m6 6 12 12"></path></svg></button>
+      </div>
+      <div style="display: flex; align-items: center; gap: 10px; border: 2px solid #111111; border-radius: 12px; padding: 8px 8px 8px 10px">
+        <span style="width: 40px; height: 48px; flex-shrink: 0; background: #149EDA; border: 2px solid #111111; border-radius: 6px; display: flex; align-items: center; justify-content: center; font-weight: 800; font-size: 11px; color: #FFFFFF">PDF</span>
+        <span style="display: flex; flex-direction: column; gap: 2px; min-width: 0; flex: 1 1 auto">
+          <span style="font-weight: 700; font-size: 14px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis">arofine_bill_2211.pdf</span>
+          <span style="font-weight: 600; font-size: 12px; color: #4A4A4A">1 page · 0.6 MB · 1 document</span>
+        </span>
+        <button type="button" aria-label="Remove arofine_bill_2211.pdf" style="width: 44px; height: 44px; flex-shrink: 0; background: #FFFFFF; border: 2px solid #111111; border-radius: 999px; display: flex; align-items: center; justify-content: center; cursor: pointer"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#111111" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M18 6 6 18"></path><path d="m6 6 12 12"></path></svg></button>
+      </div>
+    </div>
+
+    <p style="margin: 0; font-weight: 600; font-size: 12px; color: #4A4A4A">A multi-page PDF is read as one document. Tap its page count to split it into separate invoices.</p>
+
+    <div style="background: #FFFFFF; border: 2px solid #111111; border-radius: 12px; box-shadow: 4px 4px 0 0 #149EDA; padding: 14px; display: flex; flex-direction: column; gap: 4px">
+      <span style="font-weight: 800; font-size: 11px; letter-spacing: 0.04em; text-transform: uppercase; color: #0E7BAB">No office WiFi right now?</span>
+      <span style="font-weight: 600; font-size: 13px">Files wait on the phone and upload by themselves when you are back in range. Reading starts on the server as each one lands.</span>
+    </div>
+  </main>
+
+  <div style="background: #F3E33F; border-top: 3px solid #111111; padding: 12px 20px 20px; display: flex; gap: 10px">
+    <a href="AppHome.dc.html" style="flex: 0 0 auto; display: flex; align-items: center; font-weight: 800; font-size: 12px; letter-spacing: 0.04em; text-transform: uppercase; background: #FFFFFF; border: 2px solid #111111; border-radius: 999px; padding: 0 18px; min-height: 48px">Cancel</a>
+    <a href="AppHome.dc.html" class="btn" style="flex: 1 1 auto; display: flex; align-items: center; justify-content: center; gap: 10px; font-weight: 800; font-size: 13px; letter-spacing: 0.04em; text-transform: uppercase; color: #FFFFFF; background: #FE4587; border: 2px solid #111111; border-radius: 999px; padding: 0 18px; min-height: 48px; box-shadow: 4px 4px 0 0 #111111"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 16V4"></path><path d="m6 10 6-6 6 6"></path><path d="M4 20h16"></path></svg>Upload 4 files</a>
+  </div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+  renderVals() { return {}; }
+}
+</script>
+</body>
+</html>
