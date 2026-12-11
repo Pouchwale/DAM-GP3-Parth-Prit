@@ -2,8 +2,8 @@
  * Page finding and flattening on the phone, for builds without the ML Kit scanner (Expo Go, iPhone
  * in development). Pure JavaScript (jpeg-js), so it needs no native module and works offline.
  *
- * detectPage: a small copy of the photo, Otsu threshold, the bright region around the centre
- * (paper is lighter than the desk), and its four extreme points as the corners.
+ * detectPage / findInFrame: a small copy of the photo goes to lib/pageFind (edges and straight
+ * lines, with the paper region as a fallback).
  * warpPage: perspective transform of the chosen corners to a flat rectangle.
  *
  * The server still runs its own edge detection and deskew (SPEC "Image prep"); this gives the person
@@ -12,14 +12,9 @@
 import { File, Paths } from 'expo-file-system';
 import { ImageManipulator, SaveFormat } from 'expo-image-manipulator';
 import * as jpeg from 'jpeg-js';
+import { DEFAULT_QUAD, findPage, type PageFind, type Point, type Quad } from './pageFind';
 
-export interface Point {
-  x: number;
-  y: number;
-}
-
-/** Corners as fractions of the image: top-left, top-right, bottom-right, bottom-left. */
-export type Quad = [Point, Point, Point, Point];
+export type { PageFind, Point, Quad } from './pageFind';
 
 export interface Detection {
   /** The photo as rendered upright, which the corners refer to. */
@@ -31,18 +26,12 @@ export interface Detection {
   found: boolean;
 }
 
-const DETECT_WIDTH = 240;
-/** Blur radius on the 240 px copy: wider than a text line, much smaller than the page. */
-const BLUR_RADIUS = 4;
+/** Width of the copy the page is looked for in; edges and lines need little detail. */
+const DETECT_WIDTH = 200;
+/** Smaller still for the live outline, which runs every second or so. */
+const LIVE_WIDTH = 160;
 /** Longest side of the flattened page; enough for the reader, quick enough on a phone. */
 const OUTPUT_LONG_SIDE = 2000;
-
-const DEFAULT_QUAD: Quad = [
-  { x: 0.08, y: 0.08 },
-  { x: 0.92, y: 0.08 },
-  { x: 0.92, y: 0.92 },
-  { x: 0.08, y: 0.92 },
-];
 
 // ---------- base64 ----------
 
@@ -67,10 +56,10 @@ export function base64ToBytes(b64: string): Uint8Array {
   return out.subarray(0, o);
 }
 
-async function renderJpeg(uri: string, width?: number) {
+async function renderJpeg(uri: string, width?: number, compress = 0.95) {
   const ctx = ImageManipulator.manipulate(uri);
   const ref = await (width ? ctx.resize({ width }) : ctx).renderAsync();
-  const saved = await ref.saveAsync({ format: SaveFormat.JPEG, compress: 0.95, base64: true });
+  const saved = await ref.saveAsync({ format: SaveFormat.JPEG, compress, base64: true });
   if (!saved.base64) throw new Error('Could not read the photo.');
   const img = jpeg.decode(base64ToBytes(saved.base64), { useTArray: true, formatAsRGBA: true });
   return { uri: saved.uri, width: img.width, height: img.height, data: img.data };
@@ -78,152 +67,24 @@ async function renderJpeg(uri: string, width?: number) {
 
 // ---------- detection ----------
 
-function otsu(gray: Uint8Array): number {
-  const hist = new Array<number>(256).fill(0);
-  for (const v of gray) hist[v]!++;
-  const total = gray.length;
-  let sum = 0;
-  for (let i = 0; i < 256; i++) sum += i * hist[i]!;
-  let sumB = 0;
-  let wB = 0;
-  let best = 0;
-  let threshold = 128;
-  for (let t = 0; t < 256; t++) {
-    wB += hist[t]!;
-    if (wB === 0) continue;
-    const wF = total - wB;
-    if (wF === 0) break;
-    sumB += t * hist[t]!;
-    const mB = sumB / wB;
-    const mF = (sum - sumB) / wF;
-    const between = wB * wF * (mB - mF) * (mB - mF);
-    if (between > best) {
-      best = between;
-      threshold = t;
-    }
-  }
-  return threshold;
-}
-
-/** Box blur (separable, radius r) so printed text and table lines do not split the page apart. */
-function boxBlur(src: Uint8Array, w: number, h: number, r: number): Uint8Array {
-  const tmp = new Uint8Array(src.length);
-  const out = new Uint8Array(src.length);
-  for (let y = 0; y < h; y++) {
-    let acc = 0;
-    let n = 0;
-    for (let x = -r; x < w; x++) {
-      if (x + r < w) { acc += src[y * w + x + r]!; n++; }
-      if (x - r - 1 >= 0) { acc -= src[y * w + x - r - 1]!; n--; }
-      if (x >= 0) tmp[y * w + x] = acc / n;
-    }
-  }
-  for (let x = 0; x < w; x++) {
-    let acc = 0;
-    let n = 0;
-    for (let y = -r; y < h; y++) {
-      if (y + r < h) { acc += tmp[(y + r) * w + x]!; n++; }
-      if (y - r - 1 >= 0) { acc -= tmp[(y - r - 1) * w + x]!; n--; }
-      if (y >= 0) out[y * w + x] = acc / n;
-    }
-  }
-  return out;
-}
-
-/** Pixels of the bright region that holds `start`, by flood fill. */
-function region(mask: Uint8Array, w: number, h: number, start: number): Int32Array {
-  const seen = new Uint8Array(mask.length);
-  const stack = [start];
-  const out: number[] = [];
-  seen[start] = 1;
-  while (stack.length) {
-    const p = stack.pop()!;
-    out.push(p);
-    const x = p % w;
-    const y = (p - x) / w;
-    const next = [x > 0 ? p - 1 : -1, x < w - 1 ? p + 1 : -1, y > 0 ? p - w : -1, y < h - 1 ? p + w : -1];
-    for (const n of next) {
-      if (n >= 0 && !seen[n] && mask[n]) {
-        seen[n] = 1;
-        stack.push(n);
-      }
-    }
-  }
-  return Int32Array.from(out);
-}
-
-function quadArea(q: Quad): number {
-  let a = 0;
-  for (let i = 0; i < 4; i++) {
-    const p = q[i]!;
-    const n = q[(i + 1) % 4]!;
-    a += p.x * n.y - n.x * p.y;
-  }
-  return Math.abs(a) / 2;
-}
-
+/** Finds the page in a photo; the full-size upright copy it saves is what warpPage flattens. */
 export async function detectPage(photoUri: string): Promise<Detection> {
   // Upright full photo (EXIF applied), which the corners and the later warp refer to.
   const full = await ImageManipulator.manipulate(photoUri).renderAsync();
   const saved = await full.saveAsync({ format: SaveFormat.JPEG, compress: 0.95 });
   const base = { uri: saved.uri, width: saved.width, height: saved.height };
-
   try {
     const small = await renderJpeg(saved.uri, DETECT_WIDTH);
-    const { width: w, height: h, data } = small;
-    const gray = new Uint8Array(w * h);
-    for (let i = 0, p = 0; i < gray.length; i++, p += 4) gray[i] = (data[p]! * 299 + data[p + 1]! * 587 + data[p + 2]! * 114) / 1000;
-    const blurred = boxBlur(gray, w, h, BLUR_RADIUS);
-    gray.set(blurred);
-    const t = otsu(gray);
-    const mask = new Uint8Array(gray.length);
-    for (let i = 0; i < gray.length; i++) mask[i] = gray[i]! > t ? 1 : 0;
-
-    // Start from the brightest pixel near the centre, where the page should be.
-    let start = -1;
-    let bestValue = -1;
-    for (let y = Math.floor(h * 0.35); y < h * 0.65; y++) {
-      for (let x = Math.floor(w * 0.35); x < w * 0.65; x++) {
-        const i = y * w + x;
-        if (mask[i] && gray[i]! > bestValue) {
-          bestValue = gray[i]!;
-          start = i;
-        }
-      }
-    }
-    if (start < 0) return { ...base, corners: DEFAULT_QUAD, found: false };
-
-    const pixels = region(mask, w, h, start);
-    let tl = start;
-    let tr = start;
-    let br = start;
-    let bl = start;
-    const sumOf = (p: number) => (p % w) + Math.floor(p / w);
-    const diffOf = (p: number) => (p % w) - Math.floor(p / w);
-    for (const p of pixels) {
-      if (sumOf(p) < sumOf(tl)) tl = p;
-      if (sumOf(p) > sumOf(br)) br = p;
-      if (diffOf(p) > diffOf(tr)) tr = p;
-      if (diffOf(p) < diffOf(bl)) bl = p;
-    }
-    // The blur pulls the edges in by about its radius; push each corner back out from the centre.
-    const raw = [tl, tr, br, bl].map((p) => ({ x: p % w, y: Math.floor(p / w) }));
-    const cx = raw.reduce((a, c) => a + c.x, 0) / 4;
-    const cy = raw.reduce((a, c) => a + c.y, 0) / 4;
-    const pt = (c: Point): Point => {
-      const len = Math.hypot(c.x - cx, c.y - cy) || 1;
-      const x = c.x + ((c.x - cx) / len) * BLUR_RADIUS;
-      const y = c.y + ((c.y - cy) / len) * BLUR_RADIUS;
-      return { x: Math.min(1, Math.max(0, x / (w - 1))), y: Math.min(1, Math.max(0, y / (h - 1))) };
-    };
-    const corners = raw.map(pt) as Quad;
-    const area = quadArea(corners);
-    // A page fills a fair part of the photo but not every pixel (then nothing stood out).
-    if (area < 0.15 || area > 0.97) return { ...base, corners: DEFAULT_QUAD, found: false };
-    return { ...base, corners, found: true };
+    return { ...base, ...findPage(small.data, small.width, small.height) };
   } catch {
     return { ...base, corners: DEFAULT_QUAD, found: false };
   }
+}
+
+/** Quick look at a low-quality preview photo, for the live outline and auto capture. */
+export async function findInFrame(photoUri: string): Promise<PageFind & { aspect: number }> {
+  const small = await renderJpeg(photoUri, LIVE_WIDTH, 0.7);
+  return { ...findPage(small.data, small.width, small.height), aspect: small.width / small.height };
 }
 
 // ---------- flattening ----------

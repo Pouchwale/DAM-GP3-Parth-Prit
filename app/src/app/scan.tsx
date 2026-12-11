@@ -56,6 +56,7 @@ export default function ScanScreen() {
   const [pages, setPages] = useState<IncomingFile[]>([]);
   const [adjust, setAdjust] = useState<{ detection: Detection; corners: Quad } | null>(null);
   const [sorting, setSorting] = useState(false);
+  const [auto, setAuto] = useState(true);
   const [busy, setBusy] = useState<string | null>(null);
   const [scannerError, setScannerError] = useState<string | null>(null);
   const [queuedNote, setQueuedNote] = useState<string | null>(null);
@@ -257,7 +258,16 @@ export default function ScanScreen() {
       </View>
     );
   } else {
-    middle = <Viewfinder ref={viewfinder} hint={pages.length ? `${pageWord(pages.length)} taken` : undefined} />;
+    middle = (
+      <Viewfinder
+        ref={viewfinder}
+        hint={pages.length ? `${pageWord(pages.length)} taken` : undefined}
+        auto={auto}
+        onAutoChange={setAuto}
+        onAutoCapture={() => void shutter()}
+        paused={!!busy || full}
+      />
+    );
   }
 
   // ---------- bottom controls ----------
