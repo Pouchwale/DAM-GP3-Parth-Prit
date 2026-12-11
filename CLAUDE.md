@@ -39,6 +39,8 @@ docs/       SPEC, design, PROGRESS, test set notes
 - Web: `cd web && npm run dev` · checks: `npm run lint && npm run typecheck && npm test && npm run build`
 - App: `cd app && npx expo start` · release APK: `npx expo prebuild -p android && cd android && gradlew assembleRelease`
 - OCR scoring: `python scripts/score_testset.py --set docs/testset` (needs Ollama running)
+- DB connection check: `api\.venv\Scripts\python scripts\check_db.py` (reads `DATABASE_URL` from `.env`)
+- Dev PC note: PostgreSQL 18 on port 5432; `psql` is at `C:\Program Files\PostgreSQL\18\bin\psql.exe` (not on PATH)
 
 Keep these commands correct; update this list when a command changes.
 
