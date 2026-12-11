@@ -10,11 +10,24 @@ Update at the end of every phase: status, what was built, checks run, open items
 | 3 | OCR worker: image prep and reading | Not started | |
 | 4 | Validation, flags, challan linking, scoring | Not started | Gate: 97% on printed fields |
 | 5 | Search, document and review APIs | Not started | |
-| 6 | Web dashboard: accounts screens | Not started | |
-| 7 | Web dashboard: superadmin screens | Not started | |
-| 8 | Android app (Expo) | Not started | |
+| 6 | Web dashboard: accounts screens | Frontend done, waiting for API (2026-12-11) | Login, Home, Search, Upload, Review queue, Review, Document view in `web/`. Real API only, so no screen shows data until Phases 1–5 exist. See notes below. |
+| 7 | Web dashboard: superadmin screens | Frontend done, waiting for API (2026-12-11) | Users, Storage, Models, Queue, Templates, Parties, Accuracy, Audit log, Backups, Downloads · APK. |
+| 8 | Android app (Expo) | Frontend done, not run on a phone yet (2026-12-11) | All 11 screens in `app/`: server setup (QR or typed address), login, home, scan setup, scanner, bulk upload, offline upload queue, review list and review, search, document, settings. |
 | 9 | Deployment, services, backup, USB bundle | Not started | |
 | 10 | Pilot hardening and go-live | Not started | Gate: go-live criteria in SPEC |
+
+## Phases 6–8 notes: web and app frontend (2026-12-11)
+
+Built frontend-first while the backend is written separately. Nothing in `api/` or `worker/` changed.
+
+- **Layout:** npm workspaces at the root (`shared`, `web`, `app`). `shared/` holds the API contract as zod schemas, a typed API client, money/date/GSTIN helpers, review logic and role checks, used by both web and app.
+- **API contract for the backend:** `shared/API.md`. It lists the endpoints the frontends call, including ones the SPEC table does not name (`/auth/me`, `/meta`, `/stats`, `/documents/{id}/original`, `/documents/{id}/links`, sessions, storage test, queue actions, templates, parties admin, CSV exports, backups, downloads).
+- **Web stack:** React 19.3, Vite 8, TypeScript 6, Tailwind 4 (PouchWale tokens as `@theme`, default palette off), TanStack Query 5 and Table 9, React Router 8, react-hook-form + zod 4, radix-ui, react-zoom-pan-pinch, lucide-react, qrcode.react, fonts from @fontsource (bundled).
+- **Checks (web):** `npm run lint` clean, `npm run typecheck` clean, `npm test` 17 passed (format, GSTIN check digit, review flow, roles), `npm run build` passed, and `scripts/check-offline.mjs` found no remote loads in `dist`.
+- **Browser check:** the login page at 1280 and 375 px. Admin pages were checked at 1280 and 390 px with a fetch stub in the browser only. The other screens need the API to show data.
+- **App (Expo SDK 58, React Native 0.88):** expo-router, ML Kit document scanner with a camera/gallery fallback, offline upload queue on disk (200 files or 1 GB), token in SecureStore, fonts bundled. Checks: `npx tsc --noEmit` clean, `npx expo lint` clean, `npx expo-doctor` 20/20, `npx expo export --platform android` bundled. Not yet seen on a device or emulator.
+- **Upload contract detail:** several files in one request become several documents; with `combine_pages=true` (the app's multi-page scan) they become the pages of one document.
+- **Not done yet:** Playwright smoke tests (need the API). The FastAPI app must serve `web/dist` with an SPA fallback to `index.html`. The app's icon and splash images are still the Expo template ones.
 
 ## Phase 0 notes (2026-12-11)
 
@@ -86,4 +99,6 @@ As the kit expects, printed fields came out mostly right and handwritten ones wr
 - Phase 0: create the `dam` database and `dam_app` user on PG 18, write `.env`, then run `api\.venv\Scripts\python scripts\check_db.py`.
 - Phase 0: on the RTX 5070 PC, pull both models and repeat the model test (shikha-trading-940.jpg via qwen3-vl:8b-instruct); record the GPU timing here. On the second dev PC it ran on CPU in 750 s.
 - Dev uses PostgreSQL 18 and Node 24; the server spec is PostgreSQL 17 and Node 22. Don't move a dev `pg_dump` to the server (18 to 17 restore isn't supported).
-- Put the PouchWale logo PNG files in `docs/design/assets/` before Phase 6.
+- Backend: implement the contract in `shared/API.md`; keep `shared/src/schemas.ts` and the Pydantic models in step.
+- Web: Playwright smoke tests once the API runs (login, upload, review, search).
+- App: run a dev build on an office phone. Check the ML Kit scanner without internet (it may need Play services to download it once), cleartext HTTP to the server, and multipart upload. Add the real app icon and splash.

@@ -1,0 +1,82 @@
+{
+  "expo": {
+    "name": "Invoice DAM",
+    "slug": "invoice-dam",
+    "scheme": "invoicedam",
+    "version": "1.0.0",
+    "orientation": "portrait",
+    "icon": "./assets/icon.png",
+    "userInterfaceStyle": "light",
+    "ios": {
+      "supportsTablet": false,
+      "bundleIdentifier": "com.pouchwale.invoicedam"
+    },
+    "android": {
+      "package": "com.pouchwale.invoicedam",
+      "versionCode": 1,
+      "adaptiveIcon": {
+        "backgroundColor": "#F3E33F",
+        "foregroundImage": "./assets/android-icon-foreground.png",
+        "backgroundImage": "./assets/android-icon-background.png",
+        "monochromeImage": "./assets/android-icon-monochrome.png"
+      },
+      "permissions": [
+        "android.permission.CAMERA"
+      ],
+      "blockedPermissions": [
+        "android.permission.RECORD_AUDIO"
+      ],
+      "predictiveBackGestureEnabled": false
+    },
+    "web": {
+      "favicon": "./assets/favicon.png"
+    },
+    "plugins": [
+      "expo-router",
+      "expo-font",
+      [
+        "expo-splash-screen",
+        {
+          "backgroundColor": "#FE4587",
+          "image": "./assets/splash-icon.png",
+          "imageWidth": 200
+        }
+      ],
+      "expo-secure-store",
+      "expo-sharing",
+      "expo-image",
+      [
+        "expo-build-properties",
+        {
+          "android": {
+            "minSdkVersion": 28,
+            "usesCleartextTraffic": true
+          }
+        }
+      ],
+      [
+        "expo-camera",
+        {
+          "cameraPermission": "Invoice DAM uses the camera to scan invoices, delivery challans and GST documents, and to read the server QR code.",
+          "microphonePermission": false,
+          "recordAudioAndroid": false,
+          "barcodeScannerEnabled": true
+        }
+      ],
+      [
+        "expo-image-picker",
+        {
+          "cameraPermission": "Invoice DAM uses the camera to scan invoices, delivery challans and GST documents, and to read the server QR code.",
+          "photosPermission": "Invoice DAM opens your photos so you can upload pictures of invoices and challans.",
+          "microphonePermission": false
+        }
+      ],
+      [
+        "react-native-document-scanner-plugin",
+        {
+          "cameraPermission": "Invoice DAM uses the camera to scan invoices, delivery challans and GST documents, and to read the server QR code."
+        }
+      ]
+    ]
+  }
+}

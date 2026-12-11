@@ -1,0 +1,10 @@
+{
+  "name": "invoice-dam",
+  "private": true,
+  "description": "npm workspaces for the frontend: shared (zod schemas, API client), web (React dashboard), app (Expo Android app). The Python API and worker are not part of this.",
+  "workspaces": [
+    "shared",
+    "web",
+    "app"
+  ]
+}

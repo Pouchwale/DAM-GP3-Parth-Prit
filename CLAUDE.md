@@ -36,7 +36,9 @@ docs/       SPEC, design, PROGRESS, test set notes
 - Worker dev: `cd worker && .venv\Scripts\activate && python -m worker`
 - Migrations: `cd api && alembic upgrade head` · new: `alembic revision --autogenerate -m "<name>"`
 - Python checks: `ruff check . && ruff format --check . && pytest -q`
-- Web: `cd web && npm run dev` · checks: `npm run lint && npm run typecheck && npm test && npm run build`
+- JS install (once, at the repo root; npm workspaces `shared`, `web`, `app`): `npm install`
+- Web: `cd web && npm run dev` (proxies `/api` to `VITE_API_PROXY`, default `http://127.0.0.1:8000`) · checks: `npm run lint && npm run typecheck && npm test && npm run build` (build also runs the offline check)
+- Shared: `cd shared && npm run lint && npm run typecheck` · API contract for the backend: `shared/API.md`
 - App: `cd app && npx expo start` · release APK: `npx expo prebuild -p android && cd android && gradlew assembleRelease`
 - OCR scoring: `python scripts/score_testset.py --set docs/testset` (needs Ollama running)
 - DB connection check: `api\.venv\Scripts\python scripts\check_db.py` (reads `DATABASE_URL` from `.env`)

@@ -1,0 +1,19 @@
+{
+  "name": "@dam/shared",
+  "version": "0.1.0",
+  "private": true,
+  "description": "API contract (zod schemas), typed API client, brand tokens and helpers shared by web/ and app/.",
+  "type": "module",
+  "main": "src/index.ts",
+  "types": "src/index.ts",
+  "exports": {
+    ".": "./src/index.ts"
+  },
+  "scripts": {
+    "typecheck": "tsc --noEmit",
+    "lint": "oxlint src"
+  },
+  "peerDependencies": {
+    "zod": "^4.0.0"
+  }
+}

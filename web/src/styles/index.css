@@ -1,0 +1,117 @@
+@import 'tailwindcss';
+
+/*
+ * PouchWale tokens (docs/design/pouchwale-tokens.json, mirrored in shared/src/tokens.ts).
+ * The default Tailwind palette is switched off so only brand colours can be used.
+ * Contrast: body text is ink on white or yellow; white text on pink/blue/orange only at
+ * 19px bold or 24px and larger.
+ */
+@theme {
+  --color-*: initial;
+  --color-yellow: #f3e33f;
+  --color-yellow-tint: #faf1a6;
+  --color-yellow-shade: #d9c92a;
+  --color-pink: #fe4587;
+  --color-pink-tint: #ffb5d1;
+  --color-pink-shade: #d52a6c;
+  --color-blue: #149eda;
+  --color-blue-tint: #9cd9ee;
+  --color-blue-shade: #0e7bab;
+  --color-orange: #ff561d;
+  --color-orange-tint: #ffb59a;
+  --color-orange-shade: #db3e0b;
+  --color-white: #ffffff;
+  --color-ink: #111111;
+  --color-fg2: #4a4a4a;
+
+  --font-sans: 'Mulish', system-ui, sans-serif;
+  --font-display: 'Mada', system-ui, sans-serif;
+  --font-mono: ui-monospace, 'SF Mono', Menlo, monospace;
+
+  --radius-sm: 6px;
+  --radius-md: 12px;
+  --radius-lg: 20px;
+  --radius-xl: 32px;
+  --radius-pill: 999px;
+
+  --shadow-stamp-sm: 0 2px 0 0 #111111;
+  --shadow-stamp: 4px 4px 0 0 #111111;
+  --shadow-stamp-lg: 6px 6px 0 0 #111111;
+  --shadow-stamp-xl: 8px 8px 0 0 #111111;
+  --shadow-pop: 6px 6px 0 0 #fe4587;
+  --shadow-pop-sm: 4px 4px 0 0 #fe4587;
+  --shadow-cool: 6px 6px 0 0 #149eda;
+  --shadow-cool-sm: 4px 4px 0 0 #149eda;
+  --shadow-sun: 6px 6px 0 0 #f3e33f;
+  --shadow-press: 2px 2px 0 0 #111111;
+
+  --tracking-caps: 0.04em;
+  --tracking-display: -0.01em;
+  --leading-display: 0.92;
+
+  --ease-pw: cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+@layer base {
+  html,
+  body,
+  #root {
+    min-height: 100%;
+  }
+  body {
+    margin: 0;
+    font-family: var(--font-sans);
+    font-weight: 500;
+    color: var(--color-ink);
+    background: var(--color-white);
+    -webkit-font-smoothing: antialiased;
+  }
+  h1,
+  h2,
+  h3,
+  h4 {
+    font-family: var(--font-display);
+    font-weight: 900;
+    line-height: var(--leading-display);
+    letter-spacing: var(--tracking-display);
+    text-transform: uppercase;
+    margin: 0;
+  }
+  a {
+    color: inherit;
+  }
+  a:hover {
+    color: var(--color-pink-shade);
+  }
+  :focus-visible {
+    outline: 3px solid var(--color-pink);
+    outline-offset: 2px;
+  }
+  ::selection {
+    background: var(--color-yellow);
+    color: var(--color-ink);
+  }
+  mark {
+    background: var(--color-yellow);
+    color: var(--color-ink);
+    padding: 0 2px;
+    border-radius: 3px;
+  }
+}
+
+@utility caps {
+  text-transform: uppercase;
+  letter-spacing: var(--tracking-caps);
+}
+
+/* Buttons and stamped cards press into their shadow. */
+@utility press {
+  transition:
+    transform 140ms var(--ease-pw),
+    box-shadow 140ms var(--ease-pw),
+    background-color 140ms var(--ease-pw);
+  &:active:not(:disabled) {
+    transform: translate(2px, 2px);
+    box-shadow: var(--shadow-press);
+  }
+}
