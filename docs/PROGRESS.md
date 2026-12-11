@@ -4,7 +4,7 @@ Update at the end of every phase: status, what was built, checks run, open items
 
 | Phase | Name | Status | Notes |
 | --- | --- | --- | --- |
-| 0 | Machine setup and repo | Partly done (2026-12-11) | Repo skeleton, api/worker venvs, ruff + pytest passing. DB connection check pending (user creates `dam` DB). GPU test deferred: dev laptop has no NVIDIA GPU. |
+| 0 | Machine setup and repo | Partly done (2026-12-11) | Repo skeleton, api/worker venvs, ruff + pytest passing. Both models pulled and the sample read on CPU (750 s, second dev PC). Still open: DB connection check (user creates `dam` DB) and the timed test on the RTX 5070 PC. |
 | 1 | Backend foundation: database, auth, audit | Not started | |
 | 2 | Storage locations and upload API | Not started | |
 | 3 | OCR worker: image prep and reading | Not started | |
@@ -41,13 +41,49 @@ Checks run: `ruff check .`, `ruff format --check .`, `pytest -q` pass in `api/` 
 | Python | 3.12.10 (via `py -3.12`; default `py` is 3.14) | Venvs created with `py -3.12 -m venv .venv` |
 | Node / npm | 24.20.0 / 11.19.0 | OK for dev |
 | PostgreSQL | 18, service `postgresql-x64-18` running; `psql` not on PATH | Same as first dev PC |
-| Ollama / nvidia-smi | not installed | GPU test stays on the RTX 5070 PC |
+| GPU | Intel HD Graphics 630 (no NVIDIA), 16 GB RAM | Models run on CPU only |
+| Ollama | 0.40.21 at `%LOCALAPPDATA%\Programs\Ollama\ollama.exe` (not on PATH in older shells) | OK |
+| Models | `qwen3-vl:8b-instruct` (6.2 GB), `glm-ocr` (2.7 GB) pulled to `%USERPROFILE%\.ollama\models` on C: | OK; C: has about 9 GB free after the pull |
 
 Checks run: `ruff check .`, `ruff format --check .`, `pytest -q` pass in `api/` and `worker/`; `ruff check scripts` and `ruff format --check scripts` pass after adding a root `ruff.toml` (line length 100, same rules as api/worker).
+
+#### Model test on CPU (2026-12-11)
+
+`shikha-trading-940.jpg` sent to `qwen3-vl:8b-instruct` through `http://127.0.0.1:11434/api/chat` (temperature 0) with the prompt "Transcribe all text on this page, including handwriting and margin notes."
+
+| Step | Time |
+| --- | --- |
+| Model load | 46.8 s |
+| Reading the image (3,624 tokens) | 487.3 s |
+| Writing the answer (472 tokens) | 215.1 s |
+| **Total** | **749.9 s (about 12.5 min)** |
+
+This is CPU speed on a laptop, not the target. Repeat the test on the RTX 5070 PC and record that time; the Phase 3 target is fields ready within 30 s of upload.
+
+What it read, compared with `shikha-trading-940.expected.json`:
+
+| Field | Read | Expected | Result |
+| --- | --- | --- | --- |
+| Vendor name | Shikha Trading Co. | Shikha Trading Co. | Match |
+| Vendor GSTIN | 24AGS PS6280N1ZG | 24AGSPS6280N1ZG | Match after removing the space |
+| Invoice no. | 940 | 940 | Match |
+| Date | 4/12/26 | 2026-12-04 | Match (dd/mm/yy) |
+| State code | 24 | 24 | Match |
+| Buyer name (handwritten) | FietoAzt | Flexo Art | Wrong; party snapping in Phase 4 must fix it |
+| Buyer GSTIN (handwritten) | 24AAFF8437m122 | 24AAFFF8437M1Z2 | Wrong (one F missing, Z read as 2); GSTIN check digit must flag it |
+| Line descriptions | AROCRYL 155 / AROCRYL 255 | AROBOND 58 / AROCRYL 845 | Wrong (handwritten) |
+| HSN codes | 8506919 / 3905910 | 35069190 / 39059100 | Wrong (digits dropped) |
+| Rates / amounts | 2031- 203001- / 1351- 202501- | 203.00 20300.00 / 135.00 20250.00 | Digits right, but the "/-" endings were read as "1-" |
+| Taxable total | 405501- | 40550.00 | Same "/-" problem |
+| CGST / SGST | 36497- / 36491- | 3649.50 / 3649.50 | Same "/-" problem |
+| Amount in words | Forty Seven Thousand Eight hundred Forty Eight | same | Match |
+| PO no. (top margin), grand total | not in the answer | 54, 48 / 47848.00 | Missing; Phase 3 field extraction (pass 2) must ask for these |
+
+As the kit expects, printed fields came out mostly right and handwritten ones wrong. Phases 3 and 4 (prompts, crop re-read, validation, party snapping) are where this gets fixed.
 
 ## Open items
 
 - Phase 0: create the `dam` database and `dam_app` user on PG 18, write `.env`, then run `api\.venv\Scripts\python scripts\check_db.py`.
-- Phase 0: on the RTX 5070 PC, pull both models and run the GPU test (shikha-trading-940.jpg via qwen3-vl:8b-instruct); record the timing here.
+- Phase 0: on the RTX 5070 PC, pull both models and repeat the model test (shikha-trading-940.jpg via qwen3-vl:8b-instruct); record the GPU timing here. On the second dev PC it ran on CPU in 750 s.
 - Dev uses PostgreSQL 18 and Node 24; the server spec is PostgreSQL 17 and Node 22. Don't move a dev `pg_dump` to the server (18 to 17 restore isn't supported).
 - Put the PouchWale logo PNG files in `docs/design/assets/` before Phase 6.
