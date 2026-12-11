@@ -96,9 +96,9 @@ As the kit expects, printed fields came out mostly right and handwritten ones wr
 
 ## Open items
 
-- Phase 0: create the `dam` database and `dam_app` user on PG 18, write `.env`, then run `api\.venv\Scripts\python scripts\check_db.py`.
+- Phase 0: install PostgreSQL 17 in `D:\DATABASE POSTGRES\17` on port **5435**, create the `dam` database and `dam_app` user, write `.env` (`...@127.0.0.1:5435/dam`), then run `api\.venv\Scripts\python scripts\check_db.py` (it rejects any other port). PostgreSQL 18 on C: (port 5432) is to be removed.
 - Phase 0: on the RTX 5070 PC, pull both models and repeat the model test (shikha-trading-940.jpg via qwen3-vl:8b-instruct); record the GPU timing here. On the second dev PC it ran on CPU in 750 s.
-- Dev uses PostgreSQL 18 and Node 24; the server spec is PostgreSQL 17 and Node 22. Don't move a dev `pg_dump` to the server (18 to 17 restore isn't supported).
+- Dev moves to PostgreSQL 17 on port 5435 to match the server. Node is 24 on dev and 22 in the server spec. Any dev `pg_dump` made on PostgreSQL 18 can't be restored on 17.
 - Backend: implement the contract in `shared/API.md`; keep `shared/src/schemas.ts` and the Pydantic models in step.
 - Web: Playwright smoke tests once the API runs (login, upload, review, search).
 - App: run a dev build on an office phone. Check the ML Kit scanner without internet (it may need Play services to download it once), cleartext HTTP to the server, and multipart upload. Add the real app icon and splash.

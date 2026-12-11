@@ -47,7 +47,7 @@ Do these yourself, in this order, on the RTX 5070 PC. Use the default options un
 | 1 | Git for Windows | git-scm.com/downloads/win | `git --version` |
 | 2 | Python 3.12 (tick "Add python.exe to PATH") | python.org/downloads | `python --version` → 3.12.x |
 | 3 | Node.js 22 LTS | nodejs.org | `node --version` → v22 |
-| 4 | PostgreSQL 17 (remember the password you set for `postgres`; keep port 5432) | postgresql.org/download/windows | `psql --version` (if not found, add `C:\Program Files\PostgreSQL\17\bin` to PATH) |
+| 4 | PostgreSQL 17 (remember the password you set for `postgres`; set the port to 5435) | postgresql.org/download/windows | `psql --version` (if not found, add `D:\DATABASE POSTGRES\17\bin` to PATH, or the folder you installed it in) |
 | 5 | Ollama | ollama.com/download | `ollama --version` |
 | 6 | The two AI models | PowerShell: `ollama pull qwen3-vl:8b-instruct` then `ollama pull glm-ocr` | `ollama list` shows both |
 | 7 | Claude Code | PowerShell: `irm https://claude.ai/install.ps1 \| iex` | open a new window, `claude --version` |
