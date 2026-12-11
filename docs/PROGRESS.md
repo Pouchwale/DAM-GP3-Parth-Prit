@@ -81,9 +81,39 @@ What it read, compared with `shikha-trading-940.expected.json`:
 
 As the kit expects, printed fields came out mostly right and handwritten ones wrong. Phases 3 and 4 (prompts, crop re-read, validation, party snapping) are where this gets fixed.
 
+#### Lighter models for testing on CPU (2026-12-11)
+
+Same sample, same PC (no NVIDIA GPU). Each model was run once; load time is the first load from disk.
+
+| Model | Size | Total | Load | Reading the image | Writing the answer |
+| --- | --- | --- | --- | --- | --- |
+| `qwen3-vl:8b-instruct` | 6.2 GB | 750 s | 47 s | 487 s | 215 s |
+| `qwen3-vl:4b-instruct` | 3.3 GB | 537 s | 17 s | 347 s | 174 s |
+| `glm-ocr` (prompt `Text Recognition:`) | 2.7 GB | 459 s | 70 s | 310 s | 78 s |
+
+What each got right on the hard fields:
+
+| Field | Expected | 8B | 4B | glm-ocr |
+| --- | --- | --- | --- | --- |
+| Vendor GSTIN | 24AGSPS6280N1ZG | right (with a space) | right | right |
+| Date | 4/12/26 | right | 4/1/2/26 | right |
+| PO numbers (margin) | 54, 48 | missed | missed | 54, 47 |
+| Buyer name | Flexo Art | FietoAzt | FictoArt | Fie+oArt |
+| Buyer GSTIN | 24AAFFF8437M1Z2 | 24AAFF8437m122 | 24AAEFF8437M122 | 24AAFFF8437m122 (only Z read as 2) |
+| HSN line 1 | 35069190 | 8506919 | 3506919 | 35069190 |
+| Line items | 2 rows | 2 rows | 2 rows | 1 row; table layout lost |
+| Totals after tax | 47848 | missed | missed | 478481 (47848/-) |
+
+Decision for this dev PC: use `qwen3-vl:4b-instruct` as `PRIMARY_MODEL` in `.env` while testing. It is the same model family as the 8B, so the Phase 3 prompts and JSON schemas carry over, and the server switches back to 8B by changing `.env` only. `glm-ocr` stays the fast lane: best raw text here, but it lost the table layout, so it can't replace Qwen for field extraction.
+
+Phase 3 notes from this test:
+- `glm-ocr` failed with HTTP 400 at Ollama's default 4,096-token context ("request exceeds the available context size"); it worked with `num_ctx` 16384. Qwen used 3,624 of 4,096. The Ollama client must set `num_ctx` (16384) on every call.
+- Reading the image is most of the time. The Phase 3 image prep (long side 1,500-2,400 px) should cut it; re-time after Phase 3.
+
 ## Open items
 
 - Phase 0: install PostgreSQL 17 in `D:\DATABASE POSTGRES\17` on port **5435**, create the `dam` database and `dam_app` user, write `.env` (`...@127.0.0.1:5435/dam`), then run `api\.venv\Scripts\python scripts\check_db.py` (it rejects any other port). PostgreSQL 18 on C: (port 5432) is to be removed.
+- Dev PC without GPU: set `PRIMARY_MODEL=qwen3-vl:4b-instruct` in `.env` (pulled, 3.3 GB). The RTX 5070 server keeps `qwen3-vl:8b-instruct`.
 - Phase 0: on the RTX 5070 PC, pull both models and repeat the model test (shikha-trading-940.jpg via qwen3-vl:8b-instruct); record the GPU timing here. On the second dev PC it ran on CPU in 750 s.
 - Dev moves to PostgreSQL 17 on port 5435 to match the server. Node is 24 on dev and 22 in the server spec. Any dev `pg_dump` made on PostgreSQL 18 can't be restored on 17.
 - Put the PouchWale logo PNG files in `docs/design/assets/` before Phase 6.
