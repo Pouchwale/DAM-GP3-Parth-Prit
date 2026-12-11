@@ -114,7 +114,7 @@ export default function SetupScreen() {
             setAddress(t);
             if (check.state !== 'testing') setCheck({ state: 'idle' });
           }}
-          placeholder="http://192.168.10.10:8000"
+          placeholder="e.g. 192.168.10.10:8000"
           autoCapitalize="none"
           autoCorrect={false}
           keyboardType="url"
