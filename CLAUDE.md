@@ -40,7 +40,7 @@ docs/       SPEC, design, PROGRESS, test set notes
 - App: `cd app && npx expo start` · release APK: `npx expo prebuild -p android && cd android && gradlew assembleRelease`
 - OCR scoring: `python scripts/score_testset.py --set docs/testset` (needs Ollama running)
 - DB connection check: `api\.venv\Scripts\python scripts\check_db.py` (reads `DATABASE_URL` from `.env`)
-- Dev PC note: PostgreSQL 18 on port 5432; `psql` is at `C:\Program Files\PostgreSQL\18\bin\psql.exe` (not on PATH)
+- Dev PC note: PostgreSQL 17 on port **5435**, installed in `D:\DATABASE POSTGRES\17` (data in `...\17\data`); `psql` is at `D:\DATABASE POSTGRES\17\bin\psql.exe` (not on PATH): `& "D:\DATABASE POSTGRES\17\bin\psql.exe" -U postgres -h 127.0.0.1 -p 5435`
 
 Keep these commands correct; update this list when a command changes.
 

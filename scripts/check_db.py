@@ -21,6 +21,8 @@ def read_database_url(env_file: Path) -> str:
     raise SystemExit(f"DATABASE_URL not found in {env_file}")
 
 
+EXPECTED_PORT = 5435  # PostgreSQL 17 for this project (see CLAUDE.md)
+
 SPECIAL_CHARS_HINT = (
     "The password in DATABASE_URL has a character that breaks the URL (@ # : / ? % or space). "
     "Either change the dam_app password to letters and numbers only, or encode those "
@@ -42,7 +44,15 @@ def url_problem(url: str) -> str | None:
     if parts.hostname != "127.0.0.1" and parts.hostname != "localhost":
         return f"DATABASE_URL host is '{parts.hostname}'; expected 127.0.0.1 on this PC."
     if port is None or not parts.username or parts.password is None:
-        return "DATABASE_URL needs user, password, host and port: dam_app:PASSWORD@127.0.0.1:5432"
+        return (
+            "DATABASE_URL needs user, password, host and port: "
+            f"dam_app:PASSWORD@127.0.0.1:{EXPECTED_PORT}"
+        )
+    if port != EXPECTED_PORT:
+        return (
+            f"DATABASE_URL uses port {port}; this project's PostgreSQL 17 runs on "
+            f"port {EXPECTED_PORT}. Change it in .env to @127.0.0.1:{EXPECTED_PORT}/dam"
+        )
     if parts.path != "/dam":
         return "DATABASE_URL must end with /dam (the database name)."
     return None
