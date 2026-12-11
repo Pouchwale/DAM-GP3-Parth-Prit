@@ -10,8 +10,7 @@ import * as ImagePicker from 'expo-image-picker';
 import { router, usePreventRemove } from 'expo-router';
 import { StatusBar } from 'expo-status-bar';
 import { useState } from 'react';
-import { Alert, Pressable, ScrollView, Text, View } from 'react-native';
-import DocumentScanner, { ScanDocumentResponseStatus } from 'react-native-document-scanner-plugin';
+import { Alert, Pressable, ScrollView, Text, TurboModuleRegistry, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { Button, IconButton } from '../components/Button';
 import { ShadowBox } from '../components/Card';
@@ -86,7 +85,14 @@ export default function ScanScreen() {
       setScannerError('Camera permission is off. Allow the camera for Invoice DAM in Android settings.');
       return;
     }
+    // The scanner is native code. Expo Go and builds without it have no such module, and importing the
+    // plugin there throws at once, so it is loaded only when the module is present.
+    if (!TurboModuleRegistry.get('DocumentScanner')) {
+      setScannerError('The document scanner is not in this build of the app (for example Expo Go). Use the plain camera or the gallery below.');
+      return;
+    }
     try {
+      const { default: DocumentScanner, ScanDocumentResponseStatus } = await import('react-native-document-scanner-plugin');
       const res = await DocumentScanner.scanDocument({
         maxNumDocuments: mode === 'single' && pages.length === 0 ? 1 : MAX_PAGES,
         croppedImageQuality: 100,
