@@ -6,6 +6,7 @@ Never prints the password.
 
 import sys
 from pathlib import Path
+from urllib.parse import urlsplit
 
 import psycopg
 
@@ -20,13 +21,53 @@ def read_database_url(env_file: Path) -> str:
     raise SystemExit(f"DATABASE_URL not found in {env_file}")
 
 
+SPECIAL_CHARS_HINT = (
+    "The password in DATABASE_URL has a character that breaks the URL (@ # : / ? % or space). "
+    "Either change the dam_app password to letters and numbers only, or encode those "
+    "characters in .env: @ -> %40, # -> %23, : -> %3A, / -> %2F, ? -> %3F, % -> %25."
+)
+
+
+def url_problem(url: str) -> str | None:
+    """Return a plain-English problem with the URL, or None. Never includes the password."""
+    try:
+        parts = urlsplit(url)
+        port = parts.port
+    except ValueError:
+        return SPECIAL_CHARS_HINT
+    if parts.scheme != "postgresql":
+        return "DATABASE_URL must start with postgresql+psycopg://"
+    if parts.fragment or parts.query or parts.netloc.count("@") != 1:
+        return SPECIAL_CHARS_HINT
+    if parts.hostname != "127.0.0.1" and parts.hostname != "localhost":
+        return f"DATABASE_URL host is '{parts.hostname}'; expected 127.0.0.1 on this PC."
+    if port is None or not parts.username or parts.password is None:
+        return "DATABASE_URL needs user, password, host and port: dam_app:PASSWORD@127.0.0.1:5432"
+    if parts.path != "/dam":
+        return "DATABASE_URL must end with /dam (the database name)."
+    return None
+
+
 def main() -> int:
     if not ENV_FILE.exists():
         print(f"Missing {ENV_FILE}. Copy .env.example to .env and fill it in.")
         return 1
     # SQLAlchemy URL form -> plain libpq URL for psycopg
     url = read_database_url(ENV_FILE).replace("postgresql+psycopg://", "postgresql://", 1)
-    with psycopg.connect(url, connect_timeout=5) as conn:
+    problem = url_problem(url)
+    if problem:
+        print(f"FAIL: {problem}")
+        return 1
+    try:
+        conn = psycopg.connect(url, connect_timeout=5)
+    except psycopg.OperationalError as exc:
+        print(f"FAIL: could not connect to PostgreSQL: {str(exc).strip()}")
+        print(
+            "Check that the dam_app password in .env is the one you set with "
+            "\\password dam_app, and that the postgresql-x64-18 service is running."
+        )
+        return 1
+    with conn:
         info = conn.info
         print(f"Connected: user={info.user} host={info.host} port={info.port} db={info.dbname}")
         version = conn.execute("SHOW server_version").fetchone()[0]
