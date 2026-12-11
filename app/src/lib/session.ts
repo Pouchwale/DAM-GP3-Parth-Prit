@@ -85,6 +85,13 @@ export function serverUrlFor(path: string): string {
   return api.resolveUrl(path);
 }
 
+/**
+ * Server address built into the bundle (EXPO_PUBLIC_SERVER_URL, read by Expo when it bundles), used
+ * until a person saves another one in Setup or Settings. Lets a build for one office, or a dev run
+ * in Expo Go, open straight at Sign in.
+ */
+const DEFAULT_SERVER = normaliseServerUrl(process.env.EXPO_PUBLIC_SERVER_URL ?? '');
+
 export async function loadSession(): Promise<void> {
   const [serverUrl, userJson, token] = await Promise.all([
     AsyncStorage.getItem(SERVER_KEY),
@@ -102,7 +109,7 @@ export async function loadSession(): Promise<void> {
   }
   sessionStore.set({
     ready: true,
-    serverUrl,
+    serverUrl: serverUrl ?? DEFAULT_SERVER,
     token: token && cachedUser ? token : null,
     user: token && cachedUser ? cachedUser : null,
   });
