@@ -181,13 +181,13 @@ export default function DocumentScreen() {
 
           {total ? (
             <Card background={colors.yellow} offset={5} style={{ flexDirection: 'row', justifyContent: 'space-between', alignItems: 'flex-end', gap: 12 }}>
-              <View style={{ gap: 2, flexShrink: 1 }}>
+              <View style={{ gap: 2, flex: 1 }}>
                 <Text style={caps(11)}>Grand total</Text>
                 <Text style={[display(36), { textTransform: 'none' }]} adjustsFontSizeToFit numberOfLines={1}>
                   Rs {formatMoney(total)}
                 </Text>
               </View>
-              {taxLine.length ? <Text style={[text.small, { color: colors.ink, textAlign: 'right', flexShrink: 1 }]}>{taxLine.join('\n')}</Text> : null}
+              {taxLine.length ? <Text style={[text.small, { color: colors.ink, textAlign: 'right', maxWidth: '45%' }]}>{taxLine.join('\n')}</Text> : null}
             </Card>
           ) : null}
 
